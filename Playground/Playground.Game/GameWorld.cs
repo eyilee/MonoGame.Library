@@ -1,44 +1,59 @@
 ﻿using Eycraft.Framework;
 using Eycraft.Framework.Graphics;
 using Eycraft.Framework.Tilemap;
-using Eycraft.Framework.World;
+using Eycraft.Framework.TileWorld;
+using Microsoft.Xna.Framework.Content;
 using System.Collections.Generic;
 
 namespace Playground.Game;
 
-public class GameWorld : TileWorld<GameTile>
+public class GameWorld : BaseWorld<GameCell>
 {
-    public Tilemap GroundTilemap { get; }
-
-    public Tileset GroundTileset { get; }
-
-    public SpriteSheet ObjectSpriteSheet { get; }
+    private Tilemap? _tilemap;
 
     private HashSet<Entity> Entities { get; } = [];
 
-    public GameWorld ()
-    {
-        GroundTilemap = new Tilemap (16, 16, 32, 32);
-        GroundTileset = Core.Content.Load<Tileset> ("bitmask_reference");
-        ObjectSpriteSheet = Core.Content.Load<SpriteSheet> ("milk_grass");
-    }
+    private readonly List<GenerateStep> _generateSteps = [];
 
     public void Initialize ()
     {
         Initialize (32, 32);
 
-        Generate (new GenerateStepGround (this));
-        Generate (new GenerateStepObject (this));
+        _tilemap = new Tilemap (16, 16, 32, 32);
+
+        _generateSteps.Add (new GenerateStep_Ground ());
+        _generateSteps.Add (new GenerateStep_Objects ());
+
+        foreach (GenerateStep generateStep in _generateSteps)
+        {
+            generateStep.Initialize (this);
+        }
     }
 
-    public void Generate (GenerateStep<GameWorld, GameTile> step)
+    public void LoadContent (ContentManager content)
     {
-        step.Run ();
+        foreach (GenerateStep generateStep in _generateSteps)
+        {
+            generateStep.LoadContent (content);
+        }
+    }
+
+    public void Run ()
+    {
+        foreach (GenerateStep generateStep in _generateSteps)
+        {
+            generateStep.Run ();
+        }
+    }
+
+    public Tilemap? GetTilemap ()
+    {
+        return _tilemap;
     }
 
     public void Draw (RenderManager render)
     {
-        GroundTilemap.Draw (render);
+        _tilemap?.Draw (render);
 
         foreach (Entity entity in Entities)
         {

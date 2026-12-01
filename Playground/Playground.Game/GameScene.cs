@@ -26,7 +26,7 @@ public class GameScene : Scene
 
     private readonly Player _player = new ();
 
-    private GameWorld? _gameWorld;
+    private readonly GameWorld _gameWorld = new ();
 
     private readonly PhysicsWorld _physicsWorld = new ();
 
@@ -64,13 +64,15 @@ public class GameScene : Scene
         _player.Transform.Position = position;
         _player.AttachPhysics (_physicsWorld);
 
+        _gameWorld.Initialize ();
+
         base.Initialize ();
     }
 
     public override void LoadContent ()
     {
-        _gameWorld = new GameWorld ();
-        _gameWorld.Initialize ();
+        _gameWorld.LoadContent (Content);
+        _gameWorld.Run ();
 
         base.LoadContent ();
     }

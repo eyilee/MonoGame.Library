@@ -1,6 +1,6 @@
-﻿namespace Eycraft.Framework.World;
+﻿namespace Eycraft.Framework.TileWorld;
 
-public class TileData
+public class BaseCell
 {
     public int X { get; internal set; }
 
