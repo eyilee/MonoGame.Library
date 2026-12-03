@@ -32,6 +32,7 @@ public abstract class Scene : IDisposable
     public virtual void Initialize ()
     {
         LoadContent ();
+        Start ();
     }
 
     public virtual void LoadContent () { }
@@ -40,6 +41,8 @@ public abstract class Scene : IDisposable
     {
         Content.Unload ();
     }
+
+    public virtual void Start () { }
 
     public virtual void Update (GameTime gameTime) { }
 

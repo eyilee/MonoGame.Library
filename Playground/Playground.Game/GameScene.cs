@@ -72,9 +72,15 @@ public class GameScene : Scene
     public override void LoadContent ()
     {
         _gameWorld.LoadContent (Content);
-        _gameWorld.Run ();
 
         base.LoadContent ();
+    }
+
+    public override void Start ()
+    {
+        _gameWorld.Run ();
+
+        _player.AttachWorld (_gameWorld);
     }
 
     public override void Update (GameTime gameTime)

@@ -33,21 +33,21 @@ internal class PhysicsResolver
             return;
         }
 
-        Vector2 selfCorrection = selfContact.Normal * selfContact.Penetration * 0.5f;
-        Vector2 otherCorrection = otherContact.Normal * otherContact.Penetration * 0.5f;
+        Vector2 selfCorrection = selfContact.Normal * selfContact.Penetration;
+        Vector2 otherCorrection = otherContact.Normal * otherContact.Penetration;
 
         if (!self.PhysicsBody.IsDynamic)
         {
-            other.Transform.Position -= otherCorrection;
+            other.Transform.Position -= otherCorrection * 0.98f;
         }
         else if (!other.PhysicsBody.IsDynamic)
         {
-            self.Transform.Position -= selfCorrection;
+            self.Transform.Position -= selfCorrection * 0.98f;
         }
         else
         {
-            self.Transform.Position -= selfCorrection / 2f;
-            other.Transform.Position -= otherCorrection / 2f;
+            self.Transform.Position -= selfCorrection * 0.49f;
+            other.Transform.Position -= otherCorrection * 0.49f;
         }
     }
 }

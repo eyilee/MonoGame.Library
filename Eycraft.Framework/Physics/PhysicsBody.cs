@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace Eycraft.Framework.Physics;
 
 [DisallowMultipleComponent]
-public class PhysicsBody : EntityComponent, IDisposable
+public class PhysicsBody : EntityComponent
 {
     public enum BodyType
     {
@@ -47,8 +47,6 @@ public class PhysicsBody : EntityComponent, IDisposable
 
     private PhysicsWorld? _physicsWorld;
 
-    private bool _disposed;
-
     public PhysicsBody (Entity entity) : base (entity)
     {
         _colliders = new ColliderContainer (this);
@@ -62,6 +60,8 @@ public class PhysicsBody : EntityComponent, IDisposable
     public override void Destroy ()
     {
         Transform.OnTransformChanged -= OnTransformChanged;
+
+        DetachPhysics ();
     }
 
     private void OnTransformChanged (Transform.ChangedFlags changedFlags)
@@ -114,16 +114,4 @@ public class PhysicsBody : EntityComponent, IDisposable
     public void InvokeCollisionStay (Collision collision) => OnCollisionStay?.Invoke (collision);
 
     public void InvokeCollisionExit (Collision collision) => OnCollisionExit?.Invoke (collision);
-
-    public virtual void Dispose ()
-    {
-        if (!_disposed)
-        {
-            DetachPhysics ();
-
-            _disposed = true;
-        }
-
-        GC.SuppressFinalize (this);
-    }
 }

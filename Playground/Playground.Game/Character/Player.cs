@@ -2,6 +2,7 @@
 using Eycraft.Framework.Graphics;
 using Eycraft.Framework.Objects;
 using Eycraft.Framework.Physics;
+using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
@@ -20,6 +21,8 @@ public class Player : Entity
     private readonly Aiming _aiming;
 
     private readonly TrackingCamera _trackingCamera;
+
+    private readonly TileOccupied _tileOccupied;
 
     private readonly float _maxVelocity = 300f;
 
@@ -65,6 +68,8 @@ public class Player : Entity
 
         _trackingCamera = AddComponent<TrackingCamera> ();
         _trackingCamera.Camera = Camera.Main;
+
+        _tileOccupied = AddComponent<TileOccupied> ();
     }
 
     public void AttachPhysics (PhysicsWorld physicsWorld)
@@ -75,6 +80,16 @@ public class Player : Entity
     public void DetachPhysics ()
     {
         _physicsBody.DetachPhysics ();
+    }
+
+    public void AttachWorld (GameWorld world)
+    {
+        _tileOccupied.AttachWorld (world);
+    }
+
+    public void DetachWorld (GameWorld world)
+    {
+        _tileOccupied.DetachWorld ();
     }
 
     public override void Update (GameTime gameTime)

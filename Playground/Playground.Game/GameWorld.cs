@@ -17,7 +17,7 @@ public class GameWorld : BaseWorld<GameCell>
 
     public void Initialize ()
     {
-        Initialize (32, 32);
+        Initialize (32, 32, 32, 32);
 
         _tilemap = new Tilemap (16, 16, 32, 32);
 
