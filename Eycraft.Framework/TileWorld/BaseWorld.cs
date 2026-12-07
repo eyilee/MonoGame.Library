@@ -56,6 +56,7 @@ public class BaseWorld<TCell> : IGridWorld where TCell : BaseCell, new()
             {
                 Cells[x, y] = new TCell ()
                 {
+                    World = this,
                     X = x,
                     Y = y,
                     Coord = new Coord (x, y)

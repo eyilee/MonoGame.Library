@@ -4,6 +4,8 @@ namespace Eycraft.Framework.TileWorld;
 
 public class BaseCell : IGridCell
 {
+    public IGridWorld? World { get; internal set; }
+
     public int X { get; internal set; }
 
     public int Y { get; internal set; }

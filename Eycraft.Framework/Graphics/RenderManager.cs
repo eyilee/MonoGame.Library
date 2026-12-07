@@ -4,6 +4,8 @@ namespace Eycraft.Framework.Graphics;
 
 public class RenderManager
 {
+    private readonly RenderSystemContainer _systems;
+
     private readonly struct BatchKey : IComparable<BatchKey>
     {
         public MaterialPropertyBlock? Properties { get; }
@@ -109,6 +111,23 @@ public class RenderManager
 
     private int _count = 0;
 
+    public RenderManager ()
+    {
+        _systems = new RenderSystemContainer (this);
+    }
+
+    public T? GetSystem<T> () where T : RenderSystem => _systems.GetSystem<T> ();
+
+    public RenderSystem AddSystem (Type type) => _systems.AddSystem (type);
+
+    public T AddSystem<T> () where T : RenderSystem => _systems.AddSystem<T> ();
+
+    public void RemoveSystem (Type type) => _systems.RemoveSystem (type);
+
+    public void RemoveSystem<T> () where T : RenderSystem => _systems.RemoveSystem<T> ();
+
+    public void RemoveSystem (RenderSystem system) => _systems.RemoveSystem (system);
+
     public void Enqueue (in RenderCommand command)
     {
         EnsureArrayCapacity ();
@@ -186,5 +205,13 @@ public class RenderManager
     private static bool CanBatch (in RenderKey firstKey, in RenderKey nextKey)
     {
         return firstKey.BatchKey.Equals (nextKey.BatchKey);
+    }
+
+    public void DrawEnd ()
+    {
+        foreach ((_, RenderSystem system) in _systems.Systems)
+        {
+            system.DrawEnd ();
+        }
     }
 }

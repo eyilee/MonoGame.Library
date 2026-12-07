@@ -35,6 +35,8 @@ public abstract class Core : Game
 
     public static InputManager Input { get; private set; } = null!;
 
+    public static EventManager Event { get; private set; } = null!;
+
     public static bool ExitOnEscape { get; set; }
 
     internal static ResourceManager Resource { get; private set; } = null!;
@@ -84,8 +86,8 @@ public abstract class Core : Game
         GraphicsDevice = base.GraphicsDevice;
 
         Render = new RenderManager ();
-
         Input = new InputManager ();
+        Event = new EventManager ();
 
         _mainCamera = new Camera (GraphicsDevice);
         _defaultCamera = _mainCamera;
@@ -117,6 +119,7 @@ public abstract class Core : Game
         _activeScene?.Draw (gameTime);
 
         Render.Draw ();
+        Render.DrawEnd ();
 
         base.Draw (gameTime);
     }
