@@ -343,4 +343,28 @@ internal class SpatialIndex
 
         return current;
     }
+
+    public void Raycast (Vector2 worldPosition, HashSet<Collider> potentialColliders)
+    {
+        SpatialNode? current = _root;
+
+        while (current != null)
+        {
+            if (!current.Bounds.Contains (worldPosition))
+            {
+                current = current.Next;
+                continue;
+            }
+
+            foreach (Collider collider in current.Colliders)
+            {
+                if (collider.IsRaycastTarget && collider.Bounds.Contains (worldPosition))
+                {
+                    potentialColliders.Add (collider);
+                }
+            }
+
+            current = current.Child;
+        }
+    }
 }

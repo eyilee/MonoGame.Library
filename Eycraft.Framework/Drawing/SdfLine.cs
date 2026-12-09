@@ -1,9 +1,9 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public class SdfLine (Entity entity) : SdfShape (entity)
+public class SdfLine : SdfShape
 {
     private Vector2 _offset = Vector2.Zero;
 
@@ -65,6 +65,11 @@ public class SdfLine (Entity entity) : SdfShape (entity)
         }
     }
 
+    public SdfLine (Entity entity) : base (entity)
+    {
+        Material = Material.SdfLine;
+    }
+
     protected override void PopulateMesh ()
     {
         Vector2 start = Transform.Position + Vector2.Rotate (Offset + Start, Transform.Rotation);
@@ -72,10 +77,10 @@ public class SdfLine (Entity entity) : SdfShape (entity)
         Vector2 position = (start + end) * 0.5f;
         Vector2 scale = new (float.Abs (end.X - start.X) + Thickness * 2f, float.Abs (end.Y - start.Y) + Thickness * 2f);
 
-        _mesh.SetUVs ([new Vector3 (position, Depth)]);
-        _mesh.SetUV1s ([new Vector4 (Rotation, scale.X, scale.Y, Thickness)]);
-        _mesh.SetUV2s ([new Vector4 (start.X - position.X, start.Y - position.Y, end.X - position.X, end.Y - position.Y)]);
-        _mesh.SetColors ([Color]);
+        Mesh.SetUVs ([new Vector3 (position, Depth)]);
+        Mesh.SetUV1s ([new Vector4 (Rotation, scale.X, scale.Y, Thickness)]);
+        Mesh.SetUV2s ([new Vector4 (start.X - position.X, start.Y - position.Y, end.X - position.X, end.Y - position.Y)]);
+        Mesh.SetColors ([Color]);
     }
 
     public override void Draw (RenderManager render)
@@ -86,6 +91,6 @@ public class SdfLine (Entity entity) : SdfShape (entity)
             _dirty = false;
         }
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Material.SdfLine, _mesh, SortingLayer, SortingOrder));
+        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, SortingLayer, SortingOrder));
     }
 }

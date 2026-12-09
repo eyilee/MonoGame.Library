@@ -1,12 +1,9 @@
-﻿using Eycraft.Framework.Graphics;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public abstract class Shape (Entity entity) : EntityComponent (entity)
+public abstract class Shape (Entity entity) : Drawable (entity)
 {
-    protected readonly Mesh _mesh = new ();
-
     private Color _color = Color.White;
 
     public Color Color
@@ -37,10 +34,6 @@ public abstract class Shape (Entity entity) : EntityComponent (entity)
         }
     }
 
-    public short SortingLayer { get; set; } = 0;
-
-    public short SortingOrder { get; set; } = 0;
-
     protected bool _dirty = true;
 
     public override void Awake ()
@@ -59,6 +52,4 @@ public abstract class Shape (Entity entity) : EntityComponent (entity)
     }
 
     protected abstract void PopulateMesh ();
-
-    public abstract void Draw (RenderManager render);
 }

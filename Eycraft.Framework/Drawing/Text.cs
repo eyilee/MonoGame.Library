@@ -3,14 +3,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public class Text (Entity entity) : EntityComponent (entity)
+public class Text : Drawable
 {
-    private readonly Mesh _mesh = new ();
-
-    public Material? Material { get; set; }
-
     private Font? _font;
 
     public Font? Font
@@ -133,11 +129,12 @@ public class Text (Entity entity) : EntityComponent (entity)
         }
     }
 
-    public short SortingLayer { get; set; } = 0;
-
-    public short SortingOrder { get; set; } = 0;
-
     private bool _dirty = true;
+
+    public Text (Entity entity) : base (entity)
+    {
+        Material = Material.SpriteFont;
+    }
 
     public override void Awake ()
     {
@@ -293,13 +290,13 @@ public class Text (Entity entity) : EntityComponent (entity)
             offset.X += glyph.Width + glyph.RightSideBearing;
         }
 
-        _mesh.SetIndices ([.. indices]);
-        _mesh.SetVertices ([.. vertices]);
-        _mesh.SetColors ([.. colors]);
-        _mesh.SetUVs ([.. uvs]);
+        Mesh.SetIndices ([.. indices]);
+        Mesh.SetVertices ([.. vertices]);
+        Mesh.SetColors ([.. colors]);
+        Mesh.SetUVs ([.. uvs]);
     }
 
-    public void Draw (RenderManager render)
+    public override void Draw (RenderManager render)
     {
         if (_dirty)
         {
@@ -307,11 +304,9 @@ public class Text (Entity entity) : EntityComponent (entity)
             _dirty = false;
         }
 
-        Material ??= Material.SpriteFont;
-
         if (Font != null)
         {
-            render.Enqueue (RenderCommand.CreateSingleTexture (Material, _mesh, Font.Texture, SortingLayer, SortingOrder));
+            render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Font.Texture, SortingLayer, SortingOrder));
         }
     }
 }

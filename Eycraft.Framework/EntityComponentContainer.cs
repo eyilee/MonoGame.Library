@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Eycraft.Framework.Attributes;
+using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Eycraft.Framework;
@@ -50,20 +52,17 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
             _components[type] = components;
         }
 
-        if (EntityComponentTypeInfo.DisallowMultiple (type))
+        if (DisallowMultiple (type, out Type? disallowType))
         {
-            if (components.Count > 0)
-            {
-                throw new InvalidOperationException ($"Cannot add multiple components of type {type.Name}.");
-            }
+            throw new InvalidOperationException ($"Cannot add multiple components of type {disallowType.Name}.");
         }
-
-        AddRequireComponents (type);
 
         if (Activator.CreateInstance (type, _entity) is not EntityComponent component)
         {
             throw new InvalidOperationException ($"Type {type.Name} is not a valid EntityComponent.");
         }
+
+        AddRequireComponents (type);
 
         components.Add (component);
         component.Awake ();
@@ -76,11 +75,41 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
         return (T)AddComponent (typeof (T));
     }
 
+    private bool DisallowMultiple (Type type, [NotNullWhen (true)] out Type? disallowType)
+    {
+        disallowType = default;
+
+        foreach ((Type componentType, List<EntityComponent> components) in _components)
+        {
+            if (components.Count == 0)
+            {
+                continue;
+            }
+
+            for (Type? baseType = type; baseType != null; baseType = baseType.BaseType)
+            {
+                if (!EntityComponentTypeInfo.DisallowMultiple (baseType))
+                {
+                    continue;
+                }
+
+                if (baseType.IsAssignableFrom (componentType))
+                {
+                    disallowType = baseType;
+
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     private void AddRequireComponents (Type type)
     {
         foreach (Type requireComponentType in EntityComponentTypeInfo.RequireComponents (type))
         {
-            if (GetComponent (type) == null)
+            if (GetComponent (requireComponentType) == null)
             {
                 AddComponent (requireComponentType);
             }

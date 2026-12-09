@@ -48,6 +48,8 @@ public class PolygonCollider (PhysicsBody physicsBody) : Collider (physicsBody)
         }
     }
 
+    public override bool OverlapPoint (Vector2 point) => Physics2D.OverlapPoint (this, point);
+
     public override bool Intersects (Collider other) => other.Intersects (this);
 
     public override bool Intersects (BoxCollider other) => Physics2D.Intersects (this, other);

@@ -2,14 +2,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public class Sprite (Entity entity) : EntityComponent (entity)
+public class Sprite : Drawable
 {
-    private readonly Mesh _mesh = new ();
-
-    public Material? Material { get; set; }
-
     private TextureRegion? _region;
 
     public TextureRegion? Region
@@ -164,11 +160,12 @@ public class Sprite (Entity entity) : EntityComponent (entity)
         }
     }
 
-    public short SortingLayer { get; set; } = 0;
-
-    public short SortingOrder { get; set; } = 0;
-
     private bool _dirty = true;
+
+    public Sprite (Entity entity) : base (entity)
+    {
+        Material = Material.Sprite;
+    }
 
     public override void Awake ()
     {
@@ -238,14 +235,14 @@ public class Sprite (Entity entity) : EntityComponent (entity)
             h = -h;
         }
 
-        _mesh.SetVertices ([
+        Mesh.SetVertices ([
             Vector3.Transform (new Vector3 (0f, 0f, Depth), transform),
             Vector3.Transform (new Vector3 (w, 0f, Depth), transform),
             Vector3.Transform (new Vector3 (0f, h, Depth), transform),
             Vector3.Transform (new Vector3 (w, h, Depth), transform)
         ]);
 
-        _mesh.SetColors ([Color, Color, Color, Color]);
+        Mesh.SetColors ([Color, Color, Color, Color]);
 
         float top = Region.TopTextureCoordinate;
         float bottom = Region.BottomTextureCoordinate;
@@ -262,7 +259,7 @@ public class Sprite (Entity entity) : EntityComponent (entity)
             (top, bottom) = (bottom, top);
         }
 
-        _mesh.SetUVs ([
+        Mesh.SetUVs ([
             new Vector2 (left, top),
             new Vector2 (right, top),
             new Vector2 (left, bottom),
@@ -270,7 +267,7 @@ public class Sprite (Entity entity) : EntityComponent (entity)
             ]);
     }
 
-    public void Draw (RenderManager render)
+    public override void Draw (RenderManager render)
     {
         if (_dirty)
         {
@@ -278,11 +275,9 @@ public class Sprite (Entity entity) : EntityComponent (entity)
             _dirty = false;
         }
 
-        Material ??= Material.Sprite;
-
         if (Region != null)
         {
-            render.Enqueue (RenderCommand.CreateSingleTexture (Material, _mesh, Region.Texture, SortingLayer, SortingOrder));
+            render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Region.Texture, SortingLayer, SortingOrder));
         }
     }
 }

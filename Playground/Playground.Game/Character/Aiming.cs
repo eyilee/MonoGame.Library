@@ -1,11 +1,11 @@
 ﻿using Eycraft.Framework;
+using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Graphics;
-using Eycraft.Framework.Objects;
 using Microsoft.Xna.Framework;
 
 namespace Playground.Game.Character;
 
-public class Aiming : EntityComponent
+public class Aiming : Entity
 {
     private readonly SdfCircle _shape;
 
@@ -43,14 +43,14 @@ public class Aiming : EntityComponent
 
     public Vector2 Target => Transform.Position + new Vector2 (float.Cos (Rotation), float.Sin (Rotation)) * Length;
 
-    public Aiming (Entity entity) : base (entity)
+    public Aiming ()
     {
-        _shape = Entity.AddComponent<SdfCircle> ();
+        _shape = AddComponent<SdfCircle> ();
         _shape.Color = Color.Red;
         _shape.Radius = 3f;
     }
 
-    public void Draw (RenderManager render)
+    public override void Draw (RenderManager render)
     {
         if (_dirty)
         {

@@ -3,7 +3,7 @@ using Eycraft.Framework.Utilities;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
 public class PolygonShape (Entity entity) : Shape (entity)
 {
@@ -70,7 +70,7 @@ public class PolygonShape (Entity entity) : Shape (entity)
             _dirty = false;
         }
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Material.Standard, _mesh, Texture2DResource.Pixel, SortingLayer, SortingOrder));
+        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Texture2DResource.Pixel, SortingLayer, SortingOrder));
     }
 
     private void CalculateIndices ()
@@ -119,7 +119,7 @@ public class PolygonShape (Entity entity) : Shape (entity)
             triangles.AddRange ([i0, i1, i2]);
         }
 
-        _mesh.SetIndices ([.. triangles]);
+        Mesh.SetIndices ([.. triangles]);
     }
 
     private static bool FindEarIndex (IReadOnlyList<Vector2> vertices, List<ushort> indices, out int index)
@@ -185,7 +185,7 @@ public class PolygonShape (Entity entity) : Shape (entity)
             vertices.Add (Vector3.Transform (new Vector3 (vertex, Depth), transform));
         }
 
-        _mesh.SetVertices ([.. vertices]);
+        Mesh.SetVertices ([.. vertices]);
     }
 
     private void CalculateUVs ()
@@ -213,7 +213,7 @@ public class PolygonShape (Entity entity) : Shape (entity)
             uvs.Add (new Vector2 (u, v));
         }
 
-        _mesh.SetUVs ([.. uvs]);
+        Mesh.SetUVs ([.. uvs]);
     }
 
     private void CalculateColors ()
@@ -225,6 +225,6 @@ public class PolygonShape (Entity entity) : Shape (entity)
             colors.Add (Color);
         }
 
-        _mesh.SetColors ([.. colors]);
+        Mesh.SetColors ([.. colors]);
     }
 }

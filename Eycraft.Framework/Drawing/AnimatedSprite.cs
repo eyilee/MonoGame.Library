@@ -1,7 +1,7 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
 public class AnimatedSprite (Entity entity) : Sprite (entity)
 {

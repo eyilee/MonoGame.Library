@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Eycraft.Framework.Physics;
 
-public abstract class Collider (PhysicsBody physicsBody)
+public abstract class Collider (PhysicsBody physicsBody) : IPhysicsRaycastTarget
 {
     [Flags]
     protected enum DirtyFlags
@@ -22,6 +22,8 @@ public abstract class Collider (PhysicsBody physicsBody)
     public Vector2 Position => Transform.Position;
 
     public float Rotation => Transform.Rotation;
+
+    public bool IsRaycastTarget { get; set; } = false;
 
     private Vector2 _offset;
 
@@ -94,6 +96,8 @@ public abstract class Collider (PhysicsBody physicsBody)
             SetDirty (DirtyFlags.All);
         }
     }
+
+    public abstract bool OverlapPoint (Vector2 point);
 
     public abstract bool Intersects (Collider other);
 

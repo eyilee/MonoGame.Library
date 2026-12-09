@@ -1,6 +1,6 @@
 ﻿using Eycraft.Framework;
+using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Graphics;
-using Eycraft.Framework.Objects;
 using Eycraft.Framework.Physics;
 using Microsoft.Xna.Framework;
 

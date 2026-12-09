@@ -1,4 +1,4 @@
-﻿namespace Eycraft.Framework.Objects;
+﻿namespace Eycraft.Framework.Drawing;
 
 public abstract class SdfShape (Entity entity) : Shape (entity)
 {

@@ -1,15 +1,18 @@
 ﻿using Eycraft.Framework;
 using Eycraft.Framework.Graphics;
-using Eycraft.Framework.Objects;
+using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Physics;
 using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 namespace Playground.Game.Character;
 
 public class Player : Entity
 {
+    private readonly Entity _textEntity;
+
     private readonly Text _text;
 
     private readonly AnimatedSprite _sprite;
@@ -46,7 +49,8 @@ public class Player : Entity
 
     public Player ()
     {
-        _text = AddComponent<Text> ();
+        _textEntity = new Entity ();
+        _text = _textEntity.AddComponent<Text> ();
         _text.Font = Font.Default;
         _text.Value = "Eyi";
         _text.OriginAlignment = OriginAlignment.BottomCenter;
@@ -63,13 +67,23 @@ public class Player : Entity
         _collider = _physicsBody.AddCollider<CircleCollider> ();
         _collider.Radius = 16f;
 
-        _aiming = AddComponent<Aiming> ();
-        _aiming.Length = 50f;
+        _aiming = new Aiming
+        {
+            Length = 50f
+        };
 
         _trackingCamera = AddComponent<TrackingCamera> ();
         _trackingCamera.Camera = Camera.Main;
 
         _tileOccupied = AddComponent<TileOccupied> ();
+
+        Core.Event.Subscribe (this, "command", Callback);
+        Core.Event.Dispatch (_trackingCamera, "command");
+    }
+
+    private void Callback ()
+    {
+        Console.WriteLine ($"Player received command:");
     }
 
     public void AttachPhysics (PhysicsWorld physicsWorld)
@@ -99,6 +113,7 @@ public class Player : Entity
         ProcessPosition (gameTime);
         ProcessRotation (gameTime);
 
+        _aiming.Transform.Position = Transform.Position;
         _aiming.Rotation = _rotation;
         _trackingCamera.Target = _aiming.Target;
         _trackingCamera.Update (gameTime);

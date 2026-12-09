@@ -1,9 +1,9 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public class SdfParabola (Entity entity) : SdfShape (entity)
+public class SdfRectangle : SdfShape
 {
     private Vector2 _offset = Vector2.Zero;
 
@@ -50,51 +50,36 @@ public class SdfParabola (Entity entity) : SdfShape (entity)
         }
     }
 
-    private Vector2 _vertex = Vector2.Zero;
+    private bool _filled = false;
 
-    public Vector2 Vertex
+    public bool Filled
     {
-        get => _vertex;
+        get => _filled;
         set
         {
-            if (_vertex != value)
+            if (_filled != value)
             {
-                _vertex = value;
-                _dirty = true;
+                _filled = value;
+                Material = (_filled ? Material.SdfFilledRectangle : Material.SdfRectangle);
             }
         }
     }
 
-    private float _focalLength = 0f;
-
-    public float FocalLength
+    public SdfRectangle (Entity entity) : base (entity)
     {
-        get => _focalLength;
-        set
-        {
-            if (_focalLength != value)
-            {
-                _focalLength = value;
-                _dirty = true;
-            }
-        }
+        Material = (Filled ? Material.SdfFilledRectangle : Material.SdfRectangle);
     }
 
     protected override void PopulateMesh ()
     {
         Vector2 position = Transform.Position + Vector2.Rotate (Offset, Transform.Rotation);
         float rotation = Transform.Rotation + Rotation;
-        float k = 1f / 4f;
+        Vector2 scale = new ((Size.X * 0.5f + Thickness) * 2f, (Size.Y * 0.5f + Thickness) * 2f);
 
-        if (FocalLength != 0f)
-        {
-            k = 1f / (4f * FocalLength);
-        }
-
-        _mesh.SetUVs ([new Vector3 (position, Depth)]);
-        _mesh.SetUV1s ([new Vector4 (rotation, Size.X, Size.Y, Thickness)]);
-        _mesh.SetUV2s ([new Vector4 (float.Pi / 2f, Vertex.X, Vertex.Y, k)]);
-        _mesh.SetColors ([Color]);
+        Mesh.SetUVs ([new Vector3 (position, Depth)]);
+        Mesh.SetUV1s ([new Vector4 (rotation, scale.X, scale.Y, Thickness)]);
+        Mesh.SetUV2s ([Size * 0.5f]);
+        Mesh.SetColors ([Color]);
     }
 
     public override void Draw (RenderManager render)
@@ -105,6 +90,6 @@ public class SdfParabola (Entity entity) : SdfShape (entity)
             _dirty = false;
         }
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Material.SdfParabola, _mesh, SortingLayer, SortingOrder));
+        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, SortingLayer, SortingOrder));
     }
 }

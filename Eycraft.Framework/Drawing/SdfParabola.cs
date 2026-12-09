@@ -1,9 +1,9 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public class SdfRectangle (Entity entity) : SdfShape (entity)
+public class SdfParabola : SdfShape
 {
     private Vector2 _offset = Vector2.Zero;
 
@@ -50,18 +50,56 @@ public class SdfRectangle (Entity entity) : SdfShape (entity)
         }
     }
 
-    public bool Filled { get; set; } = false;
+    private Vector2 _vertex = Vector2.Zero;
+
+    public Vector2 Vertex
+    {
+        get => _vertex;
+        set
+        {
+            if (_vertex != value)
+            {
+                _vertex = value;
+                _dirty = true;
+            }
+        }
+    }
+
+    private float _focalLength = 0f;
+
+    public float FocalLength
+    {
+        get => _focalLength;
+        set
+        {
+            if (_focalLength != value)
+            {
+                _focalLength = value;
+                _dirty = true;
+            }
+        }
+    }
+
+    public SdfParabola (Entity entity) : base (entity)
+    {
+        Material = Material.SdfParabola;
+    }
 
     protected override void PopulateMesh ()
     {
         Vector2 position = Transform.Position + Vector2.Rotate (Offset, Transform.Rotation);
         float rotation = Transform.Rotation + Rotation;
-        Vector2 scale = new ((Size.X * 0.5f + Thickness) * 2f, (Size.Y * 0.5f + Thickness) * 2f);
+        float k = 1f / 4f;
 
-        _mesh.SetUVs ([new Vector3 (position, Depth)]);
-        _mesh.SetUV1s ([new Vector4 (rotation, scale.X, scale.Y, Thickness)]);
-        _mesh.SetUV2s ([Size * 0.5f]);
-        _mesh.SetColors ([Color]);
+        if (FocalLength != 0f)
+        {
+            k = 1f / (4f * FocalLength);
+        }
+
+        Mesh.SetUVs ([new Vector3 (position, Depth)]);
+        Mesh.SetUV1s ([new Vector4 (rotation, Size.X, Size.Y, Thickness)]);
+        Mesh.SetUV2s ([new Vector4 (float.Pi / 2f, Vertex.X, Vertex.Y, k)]);
+        Mesh.SetColors ([Color]);
     }
 
     public override void Draw (RenderManager render)
@@ -72,6 +110,6 @@ public class SdfRectangle (Entity entity) : SdfShape (entity)
             _dirty = false;
         }
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Filled ? Material.SdfFilledRectangle : Material.SdfRectangle, _mesh, SortingLayer, SortingOrder));
+        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, SortingLayer, SortingOrder));
     }
 }

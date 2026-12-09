@@ -19,6 +19,8 @@ public class PhysicsWorld
 
     private Dictionary<ColliderPair, Collision> _previousCollisions = [];
 
+    private readonly HashSet<Collider> _potentialColliders = [];
+
     private readonly SpatialIndex _staticIndex = new (4, 4, new BoundingBox2D (new Vector2 (-1000f, -1000f), new Vector2 (1000f, 1000f)), trackColliderNodes: true);
 
     private readonly SpatialIndex _dynamicIndex = new (4, 4, new BoundingBox2D (new Vector2 (-1000f, -1000f), new Vector2 (1000f, 1000f)));
@@ -178,5 +180,27 @@ public class PhysicsWorld
                 _dynamicIndex.Insert (collider);
             }
         }
+    }
+
+    public RaycastHit Raycast (Vector2 worldPosition)
+    {
+        _potentialColliders.Clear ();
+        _staticIndex.Raycast (worldPosition, _potentialColliders);
+        _dynamicIndex.Raycast (worldPosition, _potentialColliders);
+
+        RaycastHit raycastHit = new ()
+        {
+            Point = worldPosition
+        };
+
+        foreach (Collider collider in _potentialColliders)
+        {
+            if (collider.IsRaycastTarget && collider.OverlapPoint (worldPosition))
+            {
+                raycastHit.Colliders.Add (collider);
+            }
+        }
+
+        return raycastHit;
     }
 }

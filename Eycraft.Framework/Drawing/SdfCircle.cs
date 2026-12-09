@@ -1,9 +1,9 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace Eycraft.Framework.Objects;
+namespace Eycraft.Framework.Drawing;
 
-public class SdfCircle (Entity entity) : SdfShape (entity)
+public class SdfCircle : SdfShape
 {
     private Vector2 _offset = Vector2.Zero;
 
@@ -50,7 +50,25 @@ public class SdfCircle (Entity entity) : SdfShape (entity)
         }
     }
 
-    public bool Filled { get; set; } = false;
+    private bool _filled = false;
+
+    public bool Filled
+    {
+        get => _filled;
+        set
+        {
+            if (_filled != value)
+            {
+                _filled = value;
+                Material = (_filled ? Material.SdfFilledCircle : Material.SdfCircle);
+            }
+        }
+    }
+
+    public SdfCircle (Entity entity) : base (entity)
+    {
+        Material = (Filled ? Material.SdfFilledCircle : Material.SdfCircle);
+    }
 
     protected override void PopulateMesh ()
     {
@@ -58,10 +76,10 @@ public class SdfCircle (Entity entity) : SdfShape (entity)
         float rotation = Transform.Rotation + Rotation;
         Vector2 scale = new ((Radius + Thickness) * 2f, (Radius + Thickness) * 2f);
 
-        _mesh.SetUVs ([new Vector3 (position, Depth)]);
-        _mesh.SetUV1s ([new Vector4 (rotation, scale.X, scale.Y, Thickness)]);
-        _mesh.SetUV2s ([Radius]);
-        _mesh.SetColors ([Color]);
+        Mesh.SetUVs ([new Vector3 (position, Depth)]);
+        Mesh.SetUV1s ([new Vector4 (rotation, scale.X, scale.Y, Thickness)]);
+        Mesh.SetUV2s ([Radius]);
+        Mesh.SetColors ([Color]);
     }
 
     public override void Draw (RenderManager render)
@@ -72,6 +90,8 @@ public class SdfCircle (Entity entity) : SdfShape (entity)
             _dirty = false;
         }
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Filled ? Material.SdfFilledCircle : Material.SdfCircle, _mesh, SortingLayer, SortingOrder));
+        Material ??= (Filled ? Material.SdfFilledCircle : Material.SdfCircle);
+
+        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, SortingLayer, SortingOrder));
     }
 }

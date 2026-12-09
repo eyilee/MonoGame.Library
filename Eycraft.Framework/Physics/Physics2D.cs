@@ -1,5 +1,6 @@
 ﻿using Eycraft.Framework.Utilities;
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 
 namespace Eycraft.Framework.Physics;
@@ -9,6 +10,46 @@ public class Physics2D
     public const float Epsilon = 1e-6f;
 
     public const float EpsilonSquared = Epsilon * Epsilon;
+
+    public static bool OverlapPoint (BoxCollider self, Vector2 point) => OverlapPoint (new Polygon (self.Points), point);
+
+    public static bool OverlapPoint (CircleCollider self, Vector2 point) => OverlapPoint (new Circle (self.Points[0], self.Radius), point);
+
+    public static bool OverlapPoint (PolygonCollider self, Vector2 point) => OverlapPoint (new Polygon (self.Points), point);
+
+    public static bool OverlapPoint (Circle circle, Vector2 point)
+    {
+        return Vector2.DistanceSquared (circle.Point, point) <= circle.Radius * circle.Radius;
+    }
+
+    public static bool OverlapPoint (Polygon polygon, Vector2 point)
+    {
+        float sign = 0f;
+
+        for (int i = 0; i < polygon.Points.Count; i++)
+        {
+            Vector2 a = polygon.Points[i];
+            Vector2 b = polygon.Points[(i + 1) % polygon.Points.Count];
+
+            float cross = (b - a).Cross (point - a);
+
+            if (cross == 0f)
+            {
+                continue;
+            }
+
+            if (sign == 0f)
+            {
+                sign = float.Sign (cross);
+            }
+            else if (float.Sign (cross) != sign)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     public static bool Intersects (BoxCollider self, BoxCollider other) => Intersects (new Polygon (self.Points), new Polygon (other.Points));
 

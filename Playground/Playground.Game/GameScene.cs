@@ -22,8 +22,6 @@ public class GameScene : Scene
 
     private readonly PolygonEntity _polygon = new ();
 
-    private readonly Cluster _cluster = new ();
-
     private readonly Player _player = new ();
 
     private readonly GameWorld _gameWorld = new ();
@@ -57,9 +55,6 @@ public class GameScene : Scene
         _polygon.Transform.Position = position + Vector2.UnitX * 150f;
         _polygon.SetVertices (vertices);
         _polygon.AttachPhysics (_physicsWorld);
-
-        _cluster.Transform.Position = position + Vector2.UnitX * -150f;
-        _cluster.AttachPhysics (_physicsWorld);
 
         _player.Transform.Position = position;
         _player.AttachPhysics (_physicsWorld);
@@ -103,7 +98,6 @@ public class GameScene : Scene
         _parabola.Draw (Render);
         _rectangle.Draw (Render);
         _polygon.Draw (Render);
-        _cluster.Draw (Render);
         _player.Draw (Render);
 
         base.Draw (gameTime);

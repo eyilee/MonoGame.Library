@@ -34,6 +34,8 @@ public class CircleCollider (PhysicsBody physicsBody) : Collider (physicsBody)
         points.Add (Position + Offset);
     }
 
+    public override bool OverlapPoint (Vector2 point) => Physics2D.OverlapPoint (this, point);
+
     public override bool Intersects (Collider other) => other.Intersects (this);
 
     public override bool Intersects (BoxCollider other) => Physics2D.Intersects (this, other);
