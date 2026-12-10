@@ -9,11 +9,11 @@ namespace Eycraft.Framework;
 
 public abstract class Scene : IDisposable
 {
-    public static GraphicsDevice GraphicsDevice => Core.GraphicsDevice;
+    public static GraphicsDevice GraphicsDevice => EycraftGame.GraphicsDevice;
 
-    public static RenderManager Render => Core.Render;
+    public static RenderManager Render => EycraftGame.Render;
 
-    public static InputManager Input => Core.Input;
+    public static InputManager Input => EycraftGame.Input;
 
     protected ContentManager Content { get; }
 
@@ -21,9 +21,9 @@ public abstract class Scene : IDisposable
 
     public Scene ()
     {
-        Content = new ContentManager (Core.Content.ServiceProvider)
+        Content = new ContentManager (EycraftGame.Content.ServiceProvider)
         {
-            RootDirectory = Core.Content.RootDirectory
+            RootDirectory = EycraftGame.Content.RootDirectory
         };
     }
 

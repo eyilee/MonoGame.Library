@@ -1,68 +1,40 @@
-﻿using Eycraft.Framework;
-using Eycraft.Framework.Graphics;
+﻿using Eycraft.Framework.Graphics;
+using Eycraft.Framework.Physics;
 using Eycraft.Framework.Tilemap;
 using Eycraft.Framework.TileWorld;
-using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 
 namespace Playground.Game;
 
 public class GameWorld : BaseWorld<GameCell>
 {
-    private Tilemap? _tilemap;
+    private Tilemap? _tilemap = new (16, 16, 32, 32);
 
-    private HashSet<Entity> Entities { get; } = [];
+    private readonly HashSet<GameEntity> _entities = [];
 
-    private readonly List<GenerateStep> _generateSteps = [];
+    public IReadOnlyCollection<GameEntity> Entities => _entities;
 
-    public void Initialize ()
-    {
-        Initialize (32, 32, 32, 32);
+    private PhysicsWorld _physics = new ();
 
-        _tilemap = new Tilemap (16, 16, 32, 32);
-
-        _generateSteps.Add (new GenerateStep_Ground ());
-        _generateSteps.Add (new GenerateStep_Objects ());
-
-        foreach (GenerateStep generateStep in _generateSteps)
-        {
-            generateStep.Initialize (this);
-        }
-    }
-
-    public void LoadContent (ContentManager content)
-    {
-        foreach (GenerateStep generateStep in _generateSteps)
-        {
-            generateStep.LoadContent (content);
-        }
-    }
-
-    public void Run ()
-    {
-        foreach (GenerateStep generateStep in _generateSteps)
-        {
-            generateStep.Run ();
-        }
-    }
+    public PhysicsWorld Physics => _physics;
 
     public Tilemap? GetTilemap ()
     {
         return _tilemap;
     }
 
+    public void Update (GameTime gameTime)
+    {
+        _physics.Update (gameTime);
+    }
+
     public void Draw (RenderManager render)
     {
         _tilemap?.Draw (render);
-
-        foreach (Entity entity in Entities)
-        {
-            entity.Draw (render);
-        }
     }
 
-    public void AddEntity (Entity entity)
-    {
-        Entities.Add (entity);
-    }
+    public void AddEntity (GameEntity entity) => _entities.Add (entity);
+
+    public void RemoveEntity (GameEntity entity) => _entities.Remove (entity);
 }

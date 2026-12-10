@@ -88,5 +88,5 @@ internal class EffectResource (string assetName)
 
     private static EffectResource? _sdfFilledRectangle;
 
-    public Effect Effect { get; } = Core.Resource.Load<Effect> (assetName);
+    public Effect Effect { get; } = EycraftGame.Resource.Load<Effect> (assetName);
 }

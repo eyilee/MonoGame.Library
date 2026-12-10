@@ -38,7 +38,7 @@ public class Texture2DResource (string name, Texture2D texture) : TextureResourc
         {
             if (_pixel == null)
             {
-                _pixel = new Texture2DResource ("Pixel", new Texture2D (Core.GraphicsDevice, 1, 1));
+                _pixel = new Texture2DResource ("Pixel", new Texture2D (EycraftGame.GraphicsDevice, 1, 1));
                 _pixel.Texture.SetData ([Color.White]);
             }
 

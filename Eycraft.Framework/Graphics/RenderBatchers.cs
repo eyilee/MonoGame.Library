@@ -8,7 +8,7 @@ public static class RenderBatchers
     {
         get
         {
-            _standard ??= new StandardBatcher<VertexPositionColorTexture> (Core.GraphicsDevice, "Standard", new StandardBatchEncoder ());
+            _standard ??= new StandardBatcher<VertexPositionColorTexture> (EycraftGame.GraphicsDevice, "Standard", new StandardBatchEncoder ());
 
             return _standard;
         }
@@ -18,7 +18,7 @@ public static class RenderBatchers
     {
         get
         {
-            _sprite ??= new QuadBatcher<VertexPositionColorTexture> (Core.GraphicsDevice, "Sprite", new SpriteBatchEncoder ());
+            _sprite ??= new QuadBatcher<VertexPositionColorTexture> (EycraftGame.GraphicsDevice, "Sprite", new SpriteBatchEncoder ());
 
             return _sprite;
         }
@@ -28,7 +28,7 @@ public static class RenderBatchers
     {
         get
         {
-            _sdfInstance ??= new QuadInstanceBatcher<VertexSdfInstance> (Core.GraphicsDevice, "SdfInstance", new SdfInstanceBatchEncoder ());
+            _sdfInstance ??= new QuadInstanceBatcher<VertexSdfInstance> (EycraftGame.GraphicsDevice, "SdfInstance", new SdfInstanceBatchEncoder ());
 
             return _sdfInstance;
         }

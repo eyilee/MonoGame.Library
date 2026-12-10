@@ -1,10 +1,9 @@
-﻿using Eycraft.Framework;
-using Eycraft.Framework.Drawing;
+﻿using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Graphics;
 
 namespace Playground.Game;
 
-public class Grass : Entity
+public class Grass : GameEntity
 {
     private readonly Sprite _sprite;
 

@@ -1,12 +1,11 @@
-﻿using Eycraft.Framework;
-using Eycraft.Framework.Drawing;
+﻿using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Graphics;
 using Eycraft.Framework.Physics;
 using Microsoft.Xna.Framework;
 
 namespace Playground.Game.Shapes;
 
-public class CircleEntity : Entity
+public class CircleEntity : GameEntity
 {
     private readonly SdfCircle _shape;
 
@@ -30,12 +29,15 @@ public class CircleEntity : Entity
         _physicsBody.OnCollisionExit += OnCollisionExit;
     }
 
-    public void AttachPhysics (PhysicsWorld physicsWorld)
+    protected override void OnEnterWorld ()
     {
-        _physicsBody.AttachPhysics (physicsWorld);
+        if (World != null)
+        {
+            _physicsBody.AttachPhysics (World.Physics);
+        }
     }
 
-    public void DetachPhysics ()
+    protected override void OnLeaveWorld ()
     {
         _physicsBody.DetachPhysics ();
     }

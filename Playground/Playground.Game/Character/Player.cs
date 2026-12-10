@@ -1,18 +1,15 @@
 ﻿using Eycraft.Framework;
-using Eycraft.Framework.Graphics;
 using Eycraft.Framework.Drawing;
+using Eycraft.Framework.Graphics;
 using Eycraft.Framework.Physics;
 using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
-using System;
 
 namespace Playground.Game.Character;
 
-public class Player : Entity
+public class Player : GameEntity
 {
-    private readonly Entity _textEntity;
-
     private readonly Text _text;
 
     private readonly AnimatedSprite _sprite;
@@ -49,8 +46,8 @@ public class Player : Entity
 
     public Player ()
     {
-        _textEntity = new Entity ();
-        _text = _textEntity.AddComponent<Text> ();
+        Entity textEntity = Create (this);
+        _text = textEntity.AddComponent<Text> ();
         _text.Font = Font.Default;
         _text.Value = "Eyi";
         _text.OriginAlignment = OriginAlignment.BottomCenter;
@@ -59,7 +56,7 @@ public class Player : Entity
         _sprite = AddComponent<AnimatedSprite> ();
         _sprite.PreferredSize = new Vector2 (32f, 32f);
         _sprite.OriginAlignment = OriginAlignment.Center;
-        _sprite.SpriteSheet = Core.Content.Load<SpriteSheet> ("teemo");
+        _sprite.SpriteSheet = EycraftGame.Content.Load<SpriteSheet> ("teemo");
         _sprite.PlayAnimation ("idle_down");
 
         _physicsBody = AddComponent<PhysicsBody> ();
@@ -67,42 +64,27 @@ public class Player : Entity
         _collider = _physicsBody.AddCollider<CircleCollider> ();
         _collider.Radius = 16f;
 
-        _aiming = new Aiming
-        {
-            Length = 50f
-        };
+        _aiming = Create<Aiming> (this);
+        _aiming.Length = 50f;
 
         _trackingCamera = AddComponent<TrackingCamera> ();
         _trackingCamera.Camera = Camera.Main;
 
         _tileOccupied = AddComponent<TileOccupied> ();
-
-        Core.Event.Subscribe (this, "command", Callback);
-        Core.Event.Dispatch (_trackingCamera, "command");
     }
 
-    private void Callback ()
+    protected override void OnEnterWorld ()
     {
-        Console.WriteLine ($"Player received command:");
+        if (World != null)
+        {
+            _physicsBody.AttachPhysics (World.Physics);
+            _tileOccupied.AttachWorld (World);
+        }
     }
 
-    public void AttachPhysics (PhysicsWorld physicsWorld)
-    {
-        _physicsBody.AttachPhysics (physicsWorld);
-    }
-
-    public void DetachPhysics ()
+    protected override void OnLeaveWorld ()
     {
         _physicsBody.DetachPhysics ();
-    }
-
-    public void AttachWorld (GameWorld world)
-    {
-        _tileOccupied.AttachWorld (world);
-    }
-
-    public void DetachWorld (GameWorld world)
-    {
         _tileOccupied.DetachWorld ();
     }
 
@@ -113,6 +95,7 @@ public class Player : Entity
         ProcessPosition (gameTime);
         ProcessRotation (gameTime);
 
+        _text.Transform.Position = Transform.Position;
         _aiming.Transform.Position = Transform.Position;
         _aiming.Rotation = _rotation;
         _trackingCamera.Target = _aiming.Target;
@@ -126,7 +109,7 @@ public class Player : Entity
         float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
         float acceleration = 0f;
 
-        if (Core.Input.Keyboard.IsKeyDown (Keys.A))
+        if (EycraftGame.Input.Keyboard.IsKeyDown (Keys.A))
         {
             acceleration = _acceleration;
         }
@@ -174,22 +157,22 @@ public class Player : Entity
         float x = 0f;
         float y = 0f;
 
-        if (Core.Input.Keyboard.IsKeyDown (Keys.Up))
+        if (EycraftGame.Input.Keyboard.IsKeyDown (Keys.Up))
         {
             y -= 1f;
         }
 
-        if (Core.Input.Keyboard.IsKeyDown (Keys.Down))
+        if (EycraftGame.Input.Keyboard.IsKeyDown (Keys.Down))
         {
             y += 1f;
         }
 
-        if (Core.Input.Keyboard.IsKeyDown (Keys.Left))
+        if (EycraftGame.Input.Keyboard.IsKeyDown (Keys.Left))
         {
             x -= 1f;
         }
 
-        if (Core.Input.Keyboard.IsKeyDown (Keys.Right))
+        if (EycraftGame.Input.Keyboard.IsKeyDown (Keys.Right))
         {
             x += 1f;
         }

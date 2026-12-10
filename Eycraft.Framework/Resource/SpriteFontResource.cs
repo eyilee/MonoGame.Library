@@ -18,5 +18,5 @@ internal class SpriteFontResource (string assetName)
 
     private static SpriteFontResource? _arial12;
 
-    public SpriteFont SpriteFont { get; } = Core.Resource.Load<SpriteFont> (assetName);
+    public SpriteFont SpriteFont { get; } = EycraftGame.Resource.Load<SpriteFont> (assetName);
 }

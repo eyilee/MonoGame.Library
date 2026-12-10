@@ -2,7 +2,6 @@
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 namespace Eycraft.Framework;
 
@@ -11,6 +10,14 @@ public class Entity : IDisposable
     private readonly EntityComponentContainer _components;
 
     public Transform Transform { get; }
+
+    private Entity? _parent;
+
+    public Entity? Parent { get; }
+
+    private readonly List<Entity> _children = [];
+
+    public IReadOnlyList<Entity> Children => _children.AsReadOnly ();
 
     private bool _disposed;
 
@@ -25,8 +32,60 @@ public class Entity : IDisposable
     {
         if (!_disposed)
         {
-            Debug.WriteLine ("An entity was not disposed.");
+            throw new InvalidOperationException ("An entity was not disposed.");
         }
+    }
+
+    public static Entity Create (Entity? parent = null) => Create<Entity> (parent);
+
+    public static T Create<T> (Entity? parent = null) where T : Entity, new()
+    {
+        T entity = new ();
+
+        if (parent != null)
+        {
+            entity.SetParent (parent);
+        }
+
+        return entity;
+    }
+
+    public static void Destroy (Entity entity)
+    {
+        foreach (Entity child in entity.Children)
+        {
+            Destroy (child);
+        }
+
+        entity.SetParent (null);
+        entity.Dispose ();
+    }
+
+    public static bool IsExisting (Entity entity) => !entity._disposed;
+
+    public void SetParent (Entity? parent)
+    {
+        if (_parent == parent)
+        {
+            return;
+        }
+
+        _parent?.RemoveChild (this);
+        _parent = parent;
+        _parent?.AddChild (this);
+    }
+
+    private void AddChild (Entity child)
+    {
+        if (!_children.Contains (child))
+        {
+            _children.Add (child);
+        }
+    }
+
+    private void RemoveChild (Entity child)
+    {
+        _children.Remove (child);
     }
 
     public EntityComponent? GetComponent (Type type) => _components.GetComponent (type);

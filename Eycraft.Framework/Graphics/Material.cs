@@ -111,7 +111,7 @@ public class Material : ResourceRegistry<Material>, IResource, IDisposable
     {
         get
         {
-            _standard ??= new SpriteMaterial ("Standard", new SpriteEffect (Core.GraphicsDevice), RenderBatchers.Standard);
+            _standard ??= new SpriteMaterial ("Standard", new SpriteEffect (EycraftGame.GraphicsDevice), RenderBatchers.Standard);
 
             return _standard;
         }
@@ -123,7 +123,7 @@ public class Material : ResourceRegistry<Material>, IResource, IDisposable
     {
         get
         {
-            _sprite ??= new SpriteMaterial ("Sprite", new SpriteEffect (Core.GraphicsDevice), RenderBatchers.Sprite);
+            _sprite ??= new SpriteMaterial ("Sprite", new SpriteEffect (EycraftGame.GraphicsDevice), RenderBatchers.Sprite);
 
             return _sprite;
         }
@@ -135,7 +135,7 @@ public class Material : ResourceRegistry<Material>, IResource, IDisposable
     {
         get
         {
-            _spriteFont ??= new SpriteMaterial ("SpriteFont", new SpriteEffect (Core.GraphicsDevice), RenderBatchers.Standard)
+            _spriteFont ??= new SpriteMaterial ("SpriteFont", new SpriteEffect (EycraftGame.GraphicsDevice), RenderBatchers.Standard)
             {
                 SamplerState = SamplerState.LinearClamp
             };

@@ -8,8 +8,8 @@ public class Camera
 {
     public static Camera Main
     {
-        get => Core.MainCamera;
-        set => Core.MainCamera = value;
+        get => EycraftGame.MainCamera;
+        set => EycraftGame.MainCamera = value;
     }
 
     public int Width => _graphicsDevice.Viewport.Width;

@@ -9,9 +9,9 @@ using System;
 
 namespace Eycraft.Framework;
 
-public abstract class Core : Game
+public abstract class EycraftGame : Game
 {
-    public static Core Instance => _instance!;
+    public static EycraftGame Instance => _instance!;
 
     public static Scene? ActiveScene => _activeScene;
 
@@ -43,7 +43,7 @@ public abstract class Core : Game
 
     internal static IResourceProvider? ResourceProvider { get; set; }
 
-    private static Core? _instance;
+    private static EycraftGame? _instance;
 
     private static Scene? _activeScene;
 
@@ -53,7 +53,7 @@ public abstract class Core : Game
 
     private static Camera _defaultCamera = null!;
 
-    public Core (string title, int width, int height, bool isFullScreen)
+    public EycraftGame (string title, int width, int height, bool isFullScreen)
     {
         if (_instance != null)
         {
