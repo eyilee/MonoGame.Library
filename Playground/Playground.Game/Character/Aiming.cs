@@ -5,9 +5,9 @@ using Microsoft.Xna.Framework;
 
 namespace Playground.Game.Character;
 
-public class Aiming : Entity
+public class Aiming (Entity entity) : EntityComponent (entity)
 {
-    private readonly SdfCircle _shape;
+    private SdfCircle? _shape;
 
     private float _length = 50f;
 
@@ -43,21 +43,42 @@ public class Aiming : Entity
 
     public Vector2 Target => Transform.Position + new Vector2 (float.Cos (Rotation), float.Sin (Rotation)) * Length;
 
-    public Aiming ()
+    public override void Awake ()
     {
-        _shape = AddComponent<SdfCircle> ();
+        Entity shapeEntity = Entity.Create (Entity);
+        _shape = shapeEntity.AddComponent<SdfCircle> ();
         _shape.Color = Color.Red;
         _shape.Radius = 3f;
+
+        Transform.OnTransformChanged += OnTransformChanged;
     }
 
-    public override void Draw (RenderManager render)
+    public override void Destroy ()
+    {
+        Transform.OnTransformChanged -= OnTransformChanged;
+    }
+
+    private void OnTransformChanged (Transform.ChangedFlags changedFlags)
+    {
+        if (_shape != null)
+        {
+            _shape.Transform.Position = Transform.Position;
+            _shape.Transform.Rotation = Transform.Rotation;
+        }
+    }
+
+    public void Draw (RenderManager render)
     {
         if (_dirty)
         {
-            _shape.Offset = Vector2.Rotate (Vector2.UnitX, Rotation) * Length;
+            if (_shape != null)
+            {
+                _shape.Offset = Vector2.Rotate (Vector2.UnitX, Rotation) * Length;
+            }
+
             _dirty = false;
         }
 
-        _shape.Draw (render);
+        _shape?.Draw (render);
     }
 }

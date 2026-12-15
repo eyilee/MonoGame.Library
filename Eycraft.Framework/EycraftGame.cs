@@ -35,7 +35,9 @@ public abstract class EycraftGame : Game
 
     public static InputManager Input { get; private set; } = null!;
 
-    public static EventManager Event { get; private set; } = null!;
+    public static EventManager Events { get; private set; } = null!;
+
+    public static UpdateManager Updates { get; private set; } = null!;
 
     public static bool ExitOnEscape { get; set; }
 
@@ -87,7 +89,8 @@ public abstract class EycraftGame : Game
 
         Render = new RenderManager ();
         Input = new InputManager ();
-        Event = new EventManager ();
+        Events = new EventManager ();
+        Updates = new UpdateManager ();
 
         _mainCamera = new Camera (GraphicsDevice);
         _defaultCamera = _mainCamera;
@@ -110,6 +113,8 @@ public abstract class EycraftGame : Game
         }
 
         _activeScene?.Update (gameTime);
+
+        Updates.Update (gameTime);
 
         base.Update (gameTime);
     }

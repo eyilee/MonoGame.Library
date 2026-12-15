@@ -17,6 +17,8 @@ public class Transform (Entity entity) : EntityComponent (entity)
         All = Position | Rotation
     }
 
+    public override bool UseUpdate => false;
+
     private Vector2 _position;
 
     public Vector2 Position

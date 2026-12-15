@@ -2,7 +2,7 @@
 
 namespace Playground.Game;
 
-public class Main : Core
+public class Main : EycraftGame
 {
     private const int WindowWidth = 800;
 

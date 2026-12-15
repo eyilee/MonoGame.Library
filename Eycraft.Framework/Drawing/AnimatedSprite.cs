@@ -52,7 +52,7 @@ public class AnimatedSprite (Entity entity) : Sprite (entity)
         Region = frame.Region;
     }
 
-    public void Update (GameTime gameTime)
+    public override void Update (GameTime gameTime)
     {
         if (_currentAnimation == null || _currentAnimation.Frames.Count <= 1)
         {

@@ -5,9 +5,9 @@ namespace Playground.Game.Character;
 
 public class TrackingCamera (Entity entity) : EntityComponent (entity)
 {
-    public Camera? Camera { get; set; }
+    public Aiming? Aiming { get; set; }
 
-    public Vector2 Target { get; set; } = Vector2.Zero;
+    public Camera? Camera { get; set; }
 
     private Vector2 _position = Vector2.Zero;
 
@@ -15,19 +15,26 @@ public class TrackingCamera (Entity entity) : EntityComponent (entity)
 
     private readonly float _damping = 0.1f;
 
-    public void Update (GameTime gameTime)
+    public override void Update (GameTime gameTime)
     {
+        if (Aiming == null || Camera == null)
+        {
+            return;
+        }
+
+        Vector2 target = Aiming.Target;
+
         float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        float length = Vector2.Distance (_position, Target);
+        float length = Vector2.Distance (_position, target);
 
         if (float.Abs (length) < 0.01f)
         {
-            _position = Target;
+            _position = target;
             _velocity = Vector2.Zero;
             return;
         }
 
-        Vector2 acceleration = (Target - _position) * 4f;
+        Vector2 acceleration = (target - _position) * 4f;
         _velocity *= _damping;
         _velocity += acceleration;
         _position += _velocity * deltaTime;

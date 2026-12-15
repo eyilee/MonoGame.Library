@@ -1,6 +1,5 @@
 ﻿using Eycraft.Framework.Utilities;
 using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
 
 namespace Eycraft.Framework.Physics;

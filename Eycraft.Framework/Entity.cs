@@ -50,18 +50,7 @@ public class Entity : IDisposable
         return entity;
     }
 
-    public static void Destroy (Entity entity)
-    {
-        foreach (Entity child in entity.Children)
-        {
-            Destroy (child);
-        }
-
-        entity.SetParent (null);
-        entity.Dispose ();
-    }
-
-    public static bool IsExisting (Entity entity) => !entity._disposed;
+    public bool IsExisting () => !_disposed;
 
     public void SetParent (Entity? parent)
     {
@@ -118,6 +107,15 @@ public class Entity : IDisposable
     {
         if (!_disposed)
         {
+            SetParent (null);
+
+            Entity[] children = [.. Children];
+
+            foreach (Entity child in children)
+            {
+                child.Dispose ();
+            }
+
             _components.Dispose ();
 
             _disposed = true;

@@ -1,5 +1,4 @@
-﻿using Eycraft.Framework.Attributes;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -67,6 +66,11 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
         components.Add (component);
         component.Awake ();
 
+        if (component.UseUpdate)
+        {
+            RegisterUpdate (component);
+        }
+
         return component;
     }
 
@@ -126,6 +130,12 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
         EnsureRemoveComponent (type);
 
         EntityComponent component = components[0];
+
+        if (component.UseUpdate)
+        {
+            UnregisterUpdate (component);
+        }
+
         component.Destroy ();
 
         if (component is IDisposable disposable)
@@ -215,6 +225,10 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
             }
         }
     }
+
+    private static void RegisterUpdate (EntityComponent component) => EycraftGame.Updates.Add (component);
+
+    private static void UnregisterUpdate (EntityComponent component) => EycraftGame.Updates.Remove (component);
 
     public void Dispose ()
     {
