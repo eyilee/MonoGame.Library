@@ -60,7 +60,7 @@ public class SdfCircle : SdfShape
             if (_filled != value)
             {
                 _filled = value;
-                Material = (_filled ? Material.SdfFilledCircle : Material.SdfCircle);
+                _dirty = true;
             }
         }
     }
@@ -82,16 +82,22 @@ public class SdfCircle : SdfShape
         Mesh.SetColors ([Color]);
     }
 
-    public override void Draw (RenderManager render)
+    public override void Draw (GameTime gameTime)
     {
-        if (_dirty)
+        if (!_dirty)
         {
-            PopulateMesh ();
-            _dirty = false;
+            return;
         }
+
+        _dirty = false;
 
         Material ??= (Filled ? Material.SdfFilledCircle : Material.SdfCircle);
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, SortingLayer, SortingOrder));
+        PopulateMesh ();
+    }
+
+    public override void CollectRenderCommands (IRenderCommandCollector collector)
+    {
+        collector.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, SortingLayer, SortingOrder));
     }
 }

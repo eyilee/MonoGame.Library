@@ -8,6 +8,12 @@ namespace Eycraft.Framework;
 [RequiredComponent]
 public class Transform (Entity entity) : EntityComponent (entity)
 {
+    #region EntityComponent
+    public override bool UseUpdate => false;
+
+    public override bool UseDraw => false;
+    #endregion
+
     [Flags]
     public enum ChangedFlags
     {
@@ -16,8 +22,6 @@ public class Transform (Entity entity) : EntityComponent (entity)
         Rotation = 2,
         All = Position | Rotation
     }
-
-    public override bool UseUpdate => false;
 
     private Vector2 _position;
 

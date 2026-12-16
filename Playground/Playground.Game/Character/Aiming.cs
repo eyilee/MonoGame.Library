@@ -1,6 +1,5 @@
 ﻿using Eycraft.Framework;
 using Eycraft.Framework.Drawing;
-using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
 namespace Playground.Game.Character;
@@ -67,18 +66,18 @@ public class Aiming (Entity entity) : EntityComponent (entity)
         }
     }
 
-    public void Draw (RenderManager render)
+    public override void Draw (GameTime gameTime)
     {
-        if (_dirty)
+        if (!_dirty)
         {
-            if (_shape != null)
-            {
-                _shape.Offset = Vector2.Rotate (Vector2.UnitX, Rotation) * Length;
-            }
-
-            _dirty = false;
+            return;
         }
 
-        _shape?.Draw (render);
+        _dirty = false;
+
+        if (_shape != null)
+        {
+            _shape.Offset = Vector2.Rotate (Vector2.UnitX, Rotation) * Length;
+        }
     }
 }

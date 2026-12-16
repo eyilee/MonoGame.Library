@@ -8,13 +8,13 @@ namespace Playground.Game;
 
 public class GameScene : Scene
 {
-    private readonly Origin _origin = new ();
-
-    private readonly Player _player = new ();
-
-    private readonly CircleEntity _circle = new ();
-
     private GameWorld _world = null!;
+
+    private Origin _origin = null!;
+
+    private Player _player = null!;
+
+    private CircleEntity _circle = null!;
 
     public override void Initialize ()
     {
@@ -30,6 +30,11 @@ public class GameScene : Scene
     {
         WorldGenerator generator = new (Content);
         _world = generator.Generate ();
+
+        _origin = new Origin ();
+        _player = new Player ();
+        _circle = new CircleEntity ();
+
         _player.EnterWorld (_world);
         _circle.EnterWorld (_world);
 
@@ -38,7 +43,6 @@ public class GameScene : Scene
 
     public override void Update (GameTime gameTime)
     {
-        _player.Update (gameTime);
         _world.Update (gameTime);
 
         base.Update (gameTime);
@@ -47,11 +51,6 @@ public class GameScene : Scene
     public override void Draw (GameTime gameTime)
     {
         GraphicsDevice.Clear (Color.CornflowerBlue);
-
-        _world.Draw (Render);
-        _origin.Draw (Render);
-        _player.Draw (Render);
-        _circle.Draw (Render);
 
         base.Draw (gameTime);
     }

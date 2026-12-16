@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 
 namespace Eycraft.Framework.Tilemap;
 
-public class TileSprite
+public class TileSprite : IRender
 {
     private readonly Mesh _mesh = new ();
 
@@ -167,7 +167,7 @@ public class TileSprite
             ]);
     }
 
-    public void Draw (RenderManager render)
+    public void CollectRenderCommands (IRenderCommandCollector collector)
     {
         if (_dirty)
         {
@@ -177,7 +177,7 @@ public class TileSprite
 
         if (Region != null)
         {
-            render.Enqueue (RenderCommand.CreateSingleTexture (Material.Sprite, _mesh, Region.Texture, SortingLayer, SortingOrder));
+            collector.Enqueue (RenderCommand.CreateSingleTexture (Material.Sprite, _mesh, Region.Texture, SortingLayer, SortingOrder));
         }
     }
 }

@@ -62,15 +62,21 @@ public class PolygonShape (Entity entity) : Shape (entity)
         CalculateColors ();
     }
 
-    public override void Draw (RenderManager render)
+    public override void Draw (GameTime gameTime)
     {
-        if (_dirty)
+        if (!_dirty)
         {
-            PopulateMesh ();
-            _dirty = false;
+            return;
         }
 
-        render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Texture2DResource.Pixel, SortingLayer, SortingOrder));
+        _dirty = false;
+
+        PopulateMesh ();
+    }
+
+    public override void CollectRenderCommands (IRenderCommandCollector collector)
+    {
+        collector.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Texture2DResource.Pixel, SortingLayer, SortingOrder));
     }
 
     private void CalculateIndices ()

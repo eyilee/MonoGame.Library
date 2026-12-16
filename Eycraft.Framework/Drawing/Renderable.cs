@@ -4,7 +4,7 @@ using Eycraft.Framework.Graphics;
 namespace Eycraft.Framework.Drawing;
 
 [DisallowMultipleComponent]
-public abstract class Drawable (Entity entity) : EntityComponent (entity)
+public abstract class Renderable (Entity entity) : EntityComponent (entity), IRender
 {
     public Material Material { get; set; } = Material.Standard;
 
@@ -14,5 +14,5 @@ public abstract class Drawable (Entity entity) : EntityComponent (entity)
 
     public short SortingOrder { get; set; } = 0;
 
-    public abstract void Draw (RenderManager render);
+    public virtual void CollectRenderCommands (IRenderCommandCollector collector) { }
 }

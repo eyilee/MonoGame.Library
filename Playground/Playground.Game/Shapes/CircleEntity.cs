@@ -1,5 +1,4 @@
 ﻿using Eycraft.Framework.Drawing;
-using Eycraft.Framework.Graphics;
 using Eycraft.Framework.Physics;
 using Microsoft.Xna.Framework;
 
@@ -55,10 +54,5 @@ public class CircleEntity : GameEntity
     private void OnCollisionExit (Collision collision)
     {
         _shape.Color = Color.White;
-    }
-
-    public override void Draw (RenderManager render)
-    {
-        _shape.Draw (render);
     }
 }

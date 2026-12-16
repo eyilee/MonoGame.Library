@@ -1,6 +1,5 @@
 ﻿using Eycraft.Framework;
 using Eycraft.Framework.Drawing;
-using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
 namespace Playground.Game.Shapes;
@@ -16,10 +15,5 @@ public class Origin : Entity
         _shape.Color = Color.Green;
         _shape.Radius = 5f;
         _shape.SortingLayer = 1;
-    }
-
-    public override void Draw (RenderManager render)
-    {
-        _shape.Draw (render);
     }
 }

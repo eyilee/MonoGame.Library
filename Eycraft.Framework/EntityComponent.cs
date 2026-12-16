@@ -2,7 +2,7 @@
 
 namespace Eycraft.Framework;
 
-public abstract class EntityComponent (Entity entity) : IUpdate
+public abstract class EntityComponent (Entity entity) : IUpdate, IDraw
 {
     public Entity Entity => entity;
 
@@ -12,9 +12,19 @@ public abstract class EntityComponent (Entity entity) : IUpdate
 
     public virtual void Destroy () { }
 
+    #region IUpdate
     public virtual bool UseUpdate => true;
 
     public virtual int UpdateOrder => 1000;
 
     public virtual void Update (GameTime gameTime) { }
+    #endregion
+
+    #region IDraw
+    public virtual bool UseDraw => true;
+
+    public virtual int DrawOrder => 1000;
+
+    public virtual void Draw (GameTime gameTime) { }
+    #endregion
 }

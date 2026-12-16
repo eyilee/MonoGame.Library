@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 
 namespace Eycraft.Framework.Tilemap;
 
-public class TilemapTile (int x, int y)
+public class TilemapTile (int x, int y) : IRender
 {
     public int X { get; } = x;
 
@@ -32,8 +32,8 @@ public class TilemapTile (int x, int y)
         _tileSprite.Region = tile?.Region;
     }
 
-    public void Draw (RenderManager render)
+    public void CollectRenderCommands (IRenderCommandCollector collector)
     {
-        _tileSprite.Draw (render);
+        _tileSprite.CollectRenderCommands (collector);
     }
 }

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace Eycraft.Framework.Drawing;
 
-public class Text : Drawable
+public class Text : Renderable
 {
     private Font? _font;
 
@@ -296,17 +296,25 @@ public class Text : Drawable
         Mesh.SetUVs ([.. uvs]);
     }
 
-    public override void Draw (RenderManager render)
+    public override void Draw (GameTime gameTime)
     {
-        if (_dirty)
+        if (!_dirty)
         {
-            PopulateMesh ();
-            _dirty = false;
+            return;
         }
 
-        if (Font != null)
+        _dirty = false;
+
+        PopulateMesh ();
+    }
+
+    public override void CollectRenderCommands (IRenderCommandCollector collector)
+    {
+        if (Font == null)
         {
-            render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Font.Texture, SortingLayer, SortingOrder));
+            return;
         }
+
+        collector.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Font.Texture, SortingLayer, SortingOrder));
     }
 }

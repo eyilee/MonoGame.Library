@@ -71,6 +71,11 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
             RegisterUpdate (component);
         }
 
+        if (component.UseDraw)
+        {
+            RegisterDraw (component);
+        }
+
         return component;
     }
 
@@ -134,6 +139,11 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
         if (component.UseUpdate)
         {
             UnregisterUpdate (component);
+        }
+
+        if (component.UseDraw)
+        {
+            UnregisterDraw (component);
         }
 
         component.Destroy ();
@@ -229,6 +239,10 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
     private static void RegisterUpdate (EntityComponent component) => EycraftGame.Updates.Add (component);
 
     private static void UnregisterUpdate (EntityComponent component) => EycraftGame.Updates.Remove (component);
+
+    private static void RegisterDraw (EntityComponent component) => EycraftGame.Draws.Add (component);
+
+    private static void UnregisterDraw (EntityComponent component) => EycraftGame.Draws.Remove (component);
 
     public void Dispose ()
     {

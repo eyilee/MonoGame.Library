@@ -1,5 +1,4 @@
-﻿using Eycraft.Framework.Graphics;
-using Eycraft.Framework.Input;
+﻿using Eycraft.Framework.Input;
 using Eycraft.Framework.Resource;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -31,13 +30,13 @@ public abstract class EycraftGame : Game
 
     public static int ScreenHeight => Graphics.PreferredBackBufferHeight;
 
-    public static RenderManager Render { get; private set; } = null!;
-
     public static InputManager Input { get; private set; } = null!;
 
     public static EventManager Events { get; private set; } = null!;
 
     public static UpdateManager Updates { get; private set; } = null!;
+
+    public static DrawManager Draws { get; private set; } = null!;
 
     public static bool ExitOnEscape { get; set; }
 
@@ -87,10 +86,10 @@ public abstract class EycraftGame : Game
     {
         GraphicsDevice = base.GraphicsDevice;
 
-        Render = new RenderManager ();
         Input = new InputManager ();
         Events = new EventManager ();
         Updates = new UpdateManager ();
+        Draws = new DrawManager ();
 
         _mainCamera = new Camera (GraphicsDevice);
         _defaultCamera = _mainCamera;
@@ -123,8 +122,7 @@ public abstract class EycraftGame : Game
     {
         _activeScene?.Draw (gameTime);
 
-        Render.Draw ();
-        Render.DrawEnd ();
+        Draws.Draw (gameTime);
 
         base.Draw (gameTime);
     }

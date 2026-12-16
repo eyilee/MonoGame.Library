@@ -84,15 +84,16 @@ public class Canvas (Entity entity) : Sprite (entity), IDisposable
         _dirty = true;
     }
 
-    public override void Draw (RenderManager render)
+    public override void Draw (GameTime gameTime)
     {
-        if (_dirty)
+        if (!_dirty)
         {
-            _textureResource?.Texture.SetData (_pixels);
-            _dirty = false;
+            return;
         }
 
-        base.Draw (render);
+        _dirty = false;
+
+        _textureResource?.Texture.SetData (_pixels);
     }
 
     public virtual void Dispose ()

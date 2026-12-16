@@ -2,7 +2,7 @@
 
 namespace Eycraft.Framework.Drawing;
 
-public abstract class Shape (Entity entity) : Drawable (entity)
+public abstract class Shape (Entity entity) : Renderable (entity)
 {
     private Color _color = Color.White;
 

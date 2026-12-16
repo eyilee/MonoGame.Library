@@ -69,11 +69,4 @@ public class Player : GameEntity
         _physicsBody.DetachPhysics ();
         _tileOccupied.DetachWorld ();
     }
-
-    public override void Draw (RenderManager render)
-    {
-        _text.Draw (render);
-        _sprite.Draw (render);
-        _aiming.Draw (render);
-    }
 }

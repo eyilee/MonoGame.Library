@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Content;
+﻿using Eycraft.Framework;
+using Microsoft.Xna.Framework.Content;
 using System.Collections.Generic;
 
 namespace Playground.Game;
@@ -9,7 +10,8 @@ public class WorldGenerator (ContentManager content)
 
     public GameWorld Generate ()
     {
-        GameWorld world = new ();
+        Entity worldEntity = Entity.Create ();
+        GameWorld world = worldEntity.AddComponent<GameWorld> ();
         world.Initialize (32, 32, 32, 32);
 
         List<GenerateStep> generateSteps = [];

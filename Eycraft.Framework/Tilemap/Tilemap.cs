@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Eycraft.Framework.Tilemap;
 
-public class Tilemap
+public class Tilemap (Entity entity) : EntityComponent (entity), IRender
 {
     private int _chunkWidth;
 
@@ -19,12 +19,6 @@ public class Tilemap
     private Vector2 _origin = Vector2.Zero;
 
     private OriginAlignment _originAlignment = OriginAlignment.TopLeft;
-
-    public Tilemap (int chunkWidth, int chunkHeight, int tileWidth, int tileHeight)
-    {
-        SetChunkSize (chunkWidth, chunkHeight);
-        SetTileSize (tileWidth, tileHeight);
-    }
 
     public void SetChunkSize (int chunkWidth, int chunkHeight)
     {
@@ -136,14 +130,13 @@ public class Tilemap
 
     public Vector2 GetCenterPosition (int x, int y) => new (x * _tileWidth - _origin.X + _tileWidth * 0.5f, y * _tileHeight - _origin.Y + _tileHeight * 0.5f);
 
-    public void Draw (RenderManager render)
+    public void CollectRenderCommands (IRenderCommandCollector collector)
     {
-        // TODO: Implement frustum culling to only draw visible chunks and tiles.
         foreach ((Point chunkIndex, TilemapChunk chunk) in _chunks)
         {
             foreach (TilemapTile? chunkTile in chunk.ChunkTiles)
             {
-                chunkTile?.Draw (render);
+                chunkTile?.CollectRenderCommands (collector);
             }
         }
     }

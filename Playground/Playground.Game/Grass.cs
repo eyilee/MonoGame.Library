@@ -13,9 +13,4 @@ public class Grass : GameEntity
         _sprite.OriginAlignment = OriginAlignment.Center;
         _sprite.Region = region;
     }
-
-    public override void Draw (RenderManager render)
-    {
-        _sprite.Draw (render);
-    }
 }

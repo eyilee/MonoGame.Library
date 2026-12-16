@@ -1,5 +1,4 @@
-﻿using Eycraft.Framework.Graphics;
-using Eycraft.Framework.Input;
+﻿using Eycraft.Framework.Input;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,8 +9,6 @@ namespace Eycraft.Framework;
 public abstract class Scene : IDisposable
 {
     public static GraphicsDevice GraphicsDevice => EycraftGame.GraphicsDevice;
-
-    public static RenderManager Render => EycraftGame.Render;
 
     public static InputManager Input => EycraftGame.Input;
 

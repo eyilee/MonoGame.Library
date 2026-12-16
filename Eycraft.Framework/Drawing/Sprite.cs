@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Eycraft.Framework.Drawing;
 
-public class Sprite : Drawable
+public class Sprite : Renderable
 {
     private TextureRegion? _region;
 
@@ -267,17 +267,25 @@ public class Sprite : Drawable
             ]);
     }
 
-    public override void Draw (RenderManager render)
+    public override void Draw (GameTime gameTime)
     {
-        if (_dirty)
+        if (!_dirty)
         {
-            PopulateMesh ();
-            _dirty = false;
+            return;
         }
 
-        if (Region != null)
+        _dirty = false;
+
+        PopulateMesh ();
+    }
+
+    public override void CollectRenderCommands (IRenderCommandCollector collector)
+    {
+        if (Region == null)
         {
-            render.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Region.Texture, SortingLayer, SortingOrder));
+            return;
         }
+
+        collector.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Region.Texture, SortingLayer, SortingOrder));
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Eycraft.Framework.TileWorld;
 
-public class BaseWorld<TCell> : IGridWorld where TCell : BaseCell, new()
+public class BaseWorld<TCell> (Entity entity) : EntityComponent (entity), IGridWorld where TCell : BaseCell, new()
 {
     public int Width { get; private set; }
 
