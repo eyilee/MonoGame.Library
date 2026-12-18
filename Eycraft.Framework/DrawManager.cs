@@ -40,14 +40,49 @@ public class DrawManager
 
     private readonly RenderSystem _renderSystem = new ();
 
-    public void Add (IDraw component)
+    public void Register (IDraw component)
     {
-        _addDraws.Add (component);
-        _removeDraws.Remove (component);
+        if (_registered.ContainsKey (component))
+        {
+            return;
+        }
+
+        component.UseDrawChanged += OnUseDrawChanged;
+        component.DrawOrderChanged += OnDrawOrderChanged;
+
+        if (component.UseDraw)
+        {
+            _addDraws.Add (component);
+            _removeDraws.Remove (component);
+            _validate = true;
+        }
+    }
+
+    private void OnUseDrawChanged (object? sender, EventArgs e)
+    {
+        if (sender is IDraw component)
+        {
+            if (component.UseDraw)
+            {
+                _addDraws.Add (component);
+                _removeDraws.Remove (component);
+            }
+            else
+            {
+                _addDraws.Remove (component);
+                _removeDraws.Add (component);
+            }
+
+            _validate = true;
+        }
+    }
+
+    private void OnDrawOrderChanged (object? sender, EventArgs e)
+    {
         _validate = true;
     }
 
-    public void Remove (IDraw component)
+    public void Unregister (IDraw component)
     {
         _addDraws.Remove (component);
         _removeDraws.Add (component);

@@ -37,14 +37,49 @@ public class UpdateManager
 
     private bool _validate = true;
 
-    public void Add (IUpdate component)
+    public void Register (IUpdate component)
     {
-        _addUpdates.Add (component);
-        _removeUpdates.Remove (component);
+        if (_registered.ContainsKey (component))
+        {
+            return;
+        }
+
+        component.UseUpdateChanged += OnUseUpdateChanged;
+        component.UpdateOrderChanged += OnUpdateOrderChanged;
+
+        if (component.UseUpdate)
+        {
+            _addUpdates.Add (component);
+            _removeUpdates.Remove (component);
+            _validate = true;
+        }
+    }
+
+    private void OnUseUpdateChanged (object? sender, EventArgs e)
+    {
+        if (sender is IUpdate component)
+        {
+            if (component.UseUpdate)
+            {
+                _addUpdates.Add (component);
+                _removeUpdates.Remove (component);
+            }
+            else
+            {
+                _addUpdates.Remove (component);
+                _removeUpdates.Add (component);
+            }
+
+            _validate = true;
+        }
+    }
+
+    private void OnUpdateOrderChanged (object? sender, EventArgs e)
+    {
         _validate = true;
     }
 
-    public void Remove (IUpdate component)
+    public void Unregister (IUpdate component)
     {
         _addUpdates.Remove (component);
         _removeUpdates.Add (component);

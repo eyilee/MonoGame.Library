@@ -36,17 +36,7 @@ public abstract class Shape (Entity entity) : Renderable (entity)
 
     protected bool _dirty = true;
 
-    public override void Awake ()
-    {
-        Transform.OnTransformChanged += OnTransformChanged;
-    }
-
-    public override void Destroy ()
-    {
-        Transform.OnTransformChanged -= OnTransformChanged;
-    }
-
-    protected virtual void OnTransformChanged (Transform.ChangedFlags changedFlags)
+    public override void OnTransformChanged ()
     {
         _dirty = true;
     }

@@ -18,11 +18,6 @@ public class GameScene : Scene
 
     public override void Initialize ()
     {
-        Vector2 position = new (EycraftGame.ScreenWidth / 2f, EycraftGame.ScreenHeight / 2f);
-        _origin.Transform.Position = position;
-        _player.Transform.Position = position;
-        _circle.Transform.Position = position + new Vector2 (100f, 0f);
-
         base.Initialize ();
     }
 
@@ -31,14 +26,24 @@ public class GameScene : Scene
         WorldGenerator generator = new (Content);
         _world = generator.Generate ();
 
+        base.LoadContent ();
+    }
+
+    public override void Start ()
+    {
+        Vector2 position = new (EycraftGame.ScreenWidth / 2f, EycraftGame.ScreenHeight / 2f);
+
         _origin = new Origin ();
+        _origin.Transform.Position = position;
+
         _player = new Player ();
+        _player.Transform.Position = position;
+
         _circle = new CircleEntity ();
+        _circle.Transform.Position = position + new Vector2 (100f, 0f);
 
         _player.EnterWorld (_world);
         _circle.EnterWorld (_world);
-
-        base.LoadContent ();
     }
 
     public override void Update (GameTime gameTime)

@@ -25,12 +25,13 @@ public class Player : GameEntity
 
     public Player ()
     {
-        Entity textEntity = Create (this);
+        Entity textEntity = Create (Transform);
+        textEntity.Transform.LocalPosition = new Vector2 (0f, -24f);
+
         _text = textEntity.AddComponent<Text> ();
         _text.Font = Font.Default;
         _text.Value = "Eyi";
         _text.OriginAlignment = OriginAlignment.BottomCenter;
-        _text.Offset = new Vector2 (0f, -24f);
 
         _sprite = AddComponent<AnimatedSprite> ();
         _sprite.PreferredSize = new Vector2 (32f, 32f);

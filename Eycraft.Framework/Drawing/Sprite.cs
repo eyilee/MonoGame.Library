@@ -167,17 +167,7 @@ public class Sprite : Renderable
         Material = Material.Sprite;
     }
 
-    public override void Awake ()
-    {
-        Transform.OnTransformChanged += OnTransformChanged;
-    }
-
-    public override void Destroy ()
-    {
-        Transform.OnTransformChanged -= OnTransformChanged;
-    }
-
-    protected virtual void OnTransformChanged (Transform.ChangedFlags changedFlags)
+    public override void OnTransformChanged ()
     {
         _dirty = true;
     }

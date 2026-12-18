@@ -44,20 +44,13 @@ public class Aiming (Entity entity) : EntityComponent (entity)
 
     public override void Awake ()
     {
-        Entity shapeEntity = Entity.Create (Entity);
+        Entity shapeEntity = Entity.Create (Transform);
         _shape = shapeEntity.AddComponent<SdfCircle> ();
         _shape.Color = Color.Red;
         _shape.Radius = 3f;
-
-        Transform.OnTransformChanged += OnTransformChanged;
     }
 
-    public override void Destroy ()
-    {
-        Transform.OnTransformChanged -= OnTransformChanged;
-    }
-
-    private void OnTransformChanged (Transform.ChangedFlags changedFlags)
+    public override void OnTransformChanged ()
     {
         if (_shape != null)
         {

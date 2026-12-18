@@ -52,23 +52,11 @@ public class PhysicsBody : EntityComponent
         _colliders = new ColliderContainer (this);
     }
 
-    public override void Awake ()
-    {
-        Transform.OnTransformChanged += OnTransformChanged;
-    }
-
-    public override void Destroy ()
-    {
-        Transform.OnTransformChanged -= OnTransformChanged;
-
-        DetachPhysics ();
-    }
-
-    private void OnTransformChanged (Transform.ChangedFlags changedFlags)
+    public override void OnTransformChanged ()
     {
         foreach (Collider collider in _colliders.Colliders)
         {
-            collider.OnTransformChanged (changedFlags);
+            collider.OnTransformChanged ();
         }
     }
 

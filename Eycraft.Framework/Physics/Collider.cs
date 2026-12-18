@@ -89,12 +89,9 @@ public abstract class Collider (PhysicsBody physicsBody) : IPhysicsRaycastTarget
 
     protected void ClearDirty (DirtyFlags dirtyFlag) => _dirtyFlags &= ~dirtyFlag;
 
-    public virtual void OnTransformChanged (Transform.ChangedFlags changedFlags)
+    public void OnTransformChanged ()
     {
-        if (changedFlags.HasFlag (Transform.ChangedFlags.Position) || changedFlags.HasFlag (Transform.ChangedFlags.Rotation))
-        {
-            SetDirty (DirtyFlags.All);
-        }
+        SetDirty (DirtyFlags.All);
     }
 
     public abstract bool OverlapPoint (Vector2 point);

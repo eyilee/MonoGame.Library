@@ -66,15 +66,8 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
         components.Add (component);
         component.Awake ();
 
-        if (component.UseUpdate)
-        {
-            RegisterUpdate (component);
-        }
-
-        if (component.UseDraw)
-        {
-            RegisterDraw (component);
-        }
+        RegisterUpdate (component);
+        RegisterDraw (component);
 
         return component;
     }
@@ -136,15 +129,8 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
 
         EntityComponent component = components[0];
 
-        if (component.UseUpdate)
-        {
-            UnregisterUpdate (component);
-        }
-
-        if (component.UseDraw)
-        {
-            UnregisterDraw (component);
-        }
+        UnregisterUpdate (component);
+        UnregisterDraw (component);
 
         component.Destroy ();
 
@@ -236,13 +222,24 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
         }
     }
 
-    private static void RegisterUpdate (EntityComponent component) => EycraftGame.Updates.Add (component);
+    private static void RegisterUpdate (EntityComponent component) => EycraftGame.Updates.Register (component);
 
-    private static void UnregisterUpdate (EntityComponent component) => EycraftGame.Updates.Remove (component);
+    private static void UnregisterUpdate (EntityComponent component) => EycraftGame.Updates.Unregister (component);
 
-    private static void RegisterDraw (EntityComponent component) => EycraftGame.Draws.Add (component);
+    private static void RegisterDraw (EntityComponent component) => EycraftGame.Draws.Register (component);
 
-    private static void UnregisterDraw (EntityComponent component) => EycraftGame.Draws.Remove (component);
+    private static void UnregisterDraw (EntityComponent component) => EycraftGame.Draws.Unregister (component);
+
+    public void ForEachComponent (Action<EntityComponent> action)
+    {
+        foreach ((Type type, List<EntityComponent> components) in _components)
+        {
+            foreach (EntityComponent component in components)
+            {
+                action (component);
+            }
+        }
+    }
 
     public void Dispose ()
     {

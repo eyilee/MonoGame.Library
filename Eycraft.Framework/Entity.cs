@@ -9,14 +9,6 @@ public class Entity : IDisposable
 
     public Transform Transform { get; }
 
-    private Entity? _parent;
-
-    public Entity? Parent { get; }
-
-    private readonly List<Entity> _children = [];
-
-    public IReadOnlyList<Entity> Children => _children.AsReadOnly ();
-
     private bool _disposed;
 
     public Entity ()
@@ -34,46 +26,21 @@ public class Entity : IDisposable
         }
     }
 
-    public static Entity Create (Entity? parent = null) => Create<Entity> (parent);
+    public static Entity Create (Transform? parent = null) => Create<Entity> (parent);
 
-    public static T Create<T> (Entity? parent = null) where T : Entity, new()
+    public static T Create<T> (Transform? parent = null) where T : Entity, new()
     {
         T entity = new ();
 
         if (parent != null)
         {
-            entity.SetParent (parent);
+            entity.Transform.SetParent (parent);
         }
 
         return entity;
     }
 
     public bool IsExisting () => !_disposed;
-
-    public void SetParent (Entity? parent)
-    {
-        if (_parent == parent)
-        {
-            return;
-        }
-
-        _parent?.RemoveChild (this);
-        _parent = parent;
-        _parent?.AddChild (this);
-    }
-
-    private void AddChild (Entity child)
-    {
-        if (!_children.Contains (child))
-        {
-            _children.Add (child);
-        }
-    }
-
-    private void RemoveChild (Entity child)
-    {
-        _children.Remove (child);
-    }
 
     public EntityComponent? GetComponent (Type type) => _components.GetComponent (type);
 
@@ -97,19 +64,12 @@ public class Entity : IDisposable
 
     public void RemoveComponent (EntityComponent component) => _components.RemoveComponent (component);
 
+    public void ForEachComponent (Action<EntityComponent> action) => _components.ForEachComponent (action);
+
     public virtual void Dispose ()
     {
         if (!_disposed)
         {
-            SetParent (null);
-
-            Entity[] children = [.. Children];
-
-            foreach (Entity child in children)
-            {
-                child.Dispose ();
-            }
-
             _components.Dispose ();
 
             _disposed = true;

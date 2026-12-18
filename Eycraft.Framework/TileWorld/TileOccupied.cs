@@ -14,25 +14,13 @@ public class TileOccupied (Entity entity) : EntityComponent (entity)
 
     public event Action<IGridCell>? OnLeaveCell;
 
-    public override void Awake ()
-    {
-        Transform.OnTransformChanged += OnTransformChanged;
-    }
-
     public override void Destroy ()
     {
-        Transform.OnTransformChanged -= OnTransformChanged;
-
         DetachWorld ();
     }
 
-    private void OnTransformChanged (Transform.ChangedFlags flags)
+    public override void OnTransformChanged ()
     {
-        if (!flags.HasFlag (Transform.ChangedFlags.Position))
-        {
-            return;
-        }
-
         UpdateOccupancy ();
     }
 

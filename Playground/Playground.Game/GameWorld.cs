@@ -15,7 +15,7 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
 
     public IReadOnlyCollection<GameEntity> Entities => _entities;
 
-    private PhysicsWorld _physics = new ();
+    private readonly PhysicsWorld _physics = new ();
 
     public PhysicsWorld Physics => _physics;
 
