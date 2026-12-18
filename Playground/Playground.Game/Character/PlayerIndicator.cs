@@ -67,7 +67,7 @@ public class PlayerIndicator (Entity entity) : EntityComponent (entity)
             return;
         }
 
-        Vector2 acceleration = (target - _position) * 4f;
+        Vector2 acceleration = target - _position;
         _velocity *= _damping;
         _velocity += acceleration;
         _position += _velocity * deltaTime;
