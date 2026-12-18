@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework;
 
 namespace Playground.Game.Character;
 
-public class Aiming (Entity entity) : EntityComponent (entity)
+public class PlayerIndicator (Entity entity) : EntityComponent (entity)
 {
     private SdfCircle? _shape;
 
@@ -38,25 +38,41 @@ public class Aiming (Entity entity) : EntityComponent (entity)
         }
     }
 
-    private bool _dirty = true;
+    private Vector2 _position = Vector2.Zero;
 
-    public Vector2 Target => Transform.Position + new Vector2 (float.Cos (Rotation), float.Sin (Rotation)) * Length;
+    private Vector2 _velocity = Vector2.Zero;
+
+    private readonly float _damping = 0.1f;
+
+    private bool _dirty = true;
 
     public override void Awake ()
     {
-        Entity shapeEntity = Entity.Create (Transform);
-        _shape = shapeEntity.AddComponent<SdfCircle> ();
+        _shape = AddComponent<SdfCircle> ();
         _shape.Color = Color.Red;
         _shape.Radius = 3f;
     }
 
-    public override void OnTransformChanged ()
+    public override void Update (GameTime gameTime)
     {
-        if (_shape != null)
+        Vector2 target = Transform.Position + new Vector2 (float.Cos (Rotation), float.Sin (Rotation)) * Length;
+
+        float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        float length = Vector2.Distance (_position, target);
+
+        if (float.Abs (length) < 0.01f)
         {
-            _shape.Transform.Position = Transform.Position;
-            _shape.Transform.Rotation = Transform.Rotation;
+            _position = target;
+            _velocity = Vector2.Zero;
+            return;
         }
+
+        Vector2 acceleration = (target - _position) * 4f;
+        _velocity *= _damping;
+        _velocity += acceleration;
+        _position += _velocity * deltaTime;
+
+        Camera.Main.LookAt (_position);
     }
 
     public override void Draw (GameTime gameTime)

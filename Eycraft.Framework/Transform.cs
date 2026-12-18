@@ -81,7 +81,7 @@ public class Transform : EntityComponent
         {
             child.OnTransformChanged ();
 
-            child.Entity.ForEachComponent (component =>
+            child.ForEachComponent (component =>
             {
                 if (component is Transform)
                 {

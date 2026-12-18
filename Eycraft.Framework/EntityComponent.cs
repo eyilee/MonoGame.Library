@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
 
 namespace Eycraft.Framework;
 
@@ -7,7 +8,31 @@ public abstract class EntityComponent (Entity entity) : IUpdate, IDraw
 {
     public Entity Entity => entity;
 
-    public Transform Transform => Entity.Transform;
+    public Transform Transform => entity.Transform;
+
+    public EntityComponent? GetComponent (Type type) => entity.GetComponent (type);
+
+    public T? GetComponent<T> () where T : EntityComponent => entity.GetComponent<T> ();
+
+    public List<EntityComponent> GetComponents (Type type) => entity.GetComponents (type);
+
+    public List<T> GetComponents<T> () where T : EntityComponent => entity.GetComponents<T> ();
+
+    public EntityComponent AddComponent (Type type) => entity.AddComponent (type);
+
+    public T AddComponent<T> () where T : EntityComponent => entity.AddComponent<T> ();
+
+    public void RemoveComponent (Type type) => entity.RemoveComponent (type);
+
+    public void RemoveComponent<T> () where T : EntityComponent => entity.RemoveComponent<T> ();
+
+    public void RemoveComponents (Type type) => entity.RemoveComponents (type);
+
+    public void RemoveComponents<T> () where T : EntityComponent => entity.RemoveComponents<T> ();
+
+    public void RemoveComponent (EntityComponent component) => entity.RemoveComponent (component);
+
+    public void ForEachComponent (Action<EntityComponent> action) => entity.ForEachComponent (action);
 
     public virtual void Awake () { }
 

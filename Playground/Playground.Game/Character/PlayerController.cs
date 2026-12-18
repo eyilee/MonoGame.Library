@@ -1,5 +1,4 @@
 ﻿using Eycraft.Framework;
-using Eycraft.Framework.Drawing;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
@@ -7,9 +6,9 @@ namespace Playground.Game.Character;
 
 public class PlayerController (Entity entity) : EntityComponent (entity)
 {
-    private AnimatedSprite? _sprite;
+    private PlayerActor? _actor;
 
-    private Aiming? _aiming;
+    private PlayerIndicator? _indicator;
 
     private readonly float _maxVelocity = 300f;
 
@@ -27,14 +26,10 @@ public class PlayerController (Entity entity) : EntityComponent (entity)
 
     private float _rotation = 0f;
 
-    private Direction _direction = new (Direction.Down);
-
-    private bool _isMoving = false;
-
     public override void Awake ()
     {
-        _sprite = Entity.GetComponent<AnimatedSprite> ();
-        _aiming = Entity.GetComponent<Aiming> ();
+        _actor = GetComponent<PlayerActor> ();
+        _indicator = GetComponent<PlayerIndicator> ();
     }
 
     public override void Update (GameTime gameTime)
@@ -42,12 +37,8 @@ public class PlayerController (Entity entity) : EntityComponent (entity)
         ProcessPosition (gameTime);
         ProcessRotation (gameTime);
 
-        if (_aiming != null)
-        {
-            _aiming.Rotation = _rotation;
-        }
-
         UpdateActor ();
+        UpdateIndicator ();
     }
 
     private void ProcessPosition (GameTime gameTime)
@@ -141,9 +132,19 @@ public class PlayerController (Entity entity) : EntityComponent (entity)
         _rotation += step;
     }
 
+    private void UpdateIndicator ()
+    {
+        if (_indicator == null)
+        {
+            return;
+        }
+
+        _indicator.Rotation = _rotation;
+    }
+
     private void UpdateActor ()
     {
-        if (_sprite == null)
+        if (_actor == null)
         {
             return;
         }
@@ -151,28 +152,6 @@ public class PlayerController (Entity entity) : EntityComponent (entity)
         Direction direction = Direction.FromRotation (_rotation);
         bool isMoving = _velocity.LengthSquared () > 0f;
 
-        if (_direction != direction || _isMoving != isMoving)
-        {
-            _direction = direction;
-            _isMoving = isMoving;
-
-            switch (direction.Value)
-            {
-                case Direction.Up:
-                    _sprite.PlayAnimation (isMoving ? "walk_up" : "idle_up");
-                    break;
-                case Direction.Down:
-                    _sprite.PlayAnimation (isMoving ? "walk_down" : "idle_down");
-                    break;
-                case Direction.Left:
-                    _sprite.PlayAnimation (isMoving ? "walk_left" : "idle_left");
-                    break;
-                case Direction.Right:
-                    _sprite.PlayAnimation (isMoving ? "walk_right" : "idle_right");
-                    break;
-                default:
-                    break;
-            }
-        }
+        _actor.UpdateActor (direction, isMoving);
     }
 }

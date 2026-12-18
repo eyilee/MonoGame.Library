@@ -12,7 +12,7 @@ public class GameScene : Scene
 
     private Origin _origin = null!;
 
-    private Player _player = null!;
+    private PlayerEntity _player = null!;
 
     private CircleEntity _circle = null!;
 
@@ -36,7 +36,7 @@ public class GameScene : Scene
         _origin = new Origin ();
         _origin.Transform.Position = position;
 
-        _player = new Player ();
+        _player = new PlayerEntity ();
         _player.Transform.Position = position;
 
         _circle = new CircleEntity ();
