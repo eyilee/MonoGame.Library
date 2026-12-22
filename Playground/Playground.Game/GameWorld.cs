@@ -3,12 +3,15 @@ using Eycraft.Framework.Physics;
 using Eycraft.Framework.Tilemap;
 using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 
 namespace Playground.Game;
 
 public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
 {
+    private readonly Dictionary<Type, object> _factories = [];
+
     private Tilemap? _tilemap;
 
     private readonly HashSet<GameEntity> _entities = [];
@@ -39,4 +42,24 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
     public void AddEntity (GameEntity entity) => _entities.Add (entity);
 
     public void RemoveEntity (GameEntity entity) => _entities.Remove (entity);
+
+    public void RegisterFactory<T> (IGameEntityFactory<T> factory) where T : GameEntity
+    {
+        _factories.Add (typeof (T), factory);
+    }
+
+    public T Spawn<T> (Vector2 position) where T : GameEntity
+    {
+        if (!_factories.TryGetValue (typeof (T), out object? value))
+        {
+            throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+        }
+
+        IGameEntityFactory<T>? factory = value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+
+        T entity = factory.Create (position);
+        entity.EnterWorld (this);
+
+        return entity;
+    }
 }

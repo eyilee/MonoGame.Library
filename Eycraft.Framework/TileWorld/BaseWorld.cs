@@ -22,6 +22,11 @@ public class BaseWorld<TCell> (Entity entity) : EntityComponent (entity), IGridW
         return new Vector2 (coord.X * CellWidth, coord.Y * CellHeight);
     }
 
+    public Vector2 CoordToCenterWorldPosition (Coord coord)
+    {
+        return new Vector2 ((coord.X + 0.5f) * CellWidth, (coord.Y + 0.5f) * CellHeight);
+    }
+
     public Coord WorldPositionToCoord (Vector2 worldPosition)
     {
         return new Coord ((int)(worldPosition.X / CellWidth), (int)(worldPosition.Y / CellHeight));

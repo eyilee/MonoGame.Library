@@ -15,6 +15,7 @@ public class WorldGenerator (ContentManager content)
         world.Initialize (32, 32, 32, 32);
 
         List<GenerateStep> generateSteps = [];
+        generateSteps.Add (new GenerateStep_Initialize ());
         generateSteps.Add (new GenerateStep_Ground ());
         generateSteps.Add (new GenerateStep_Objects ());
 

@@ -10,6 +10,8 @@ public class GameScene : Scene
 {
     private GameWorld _world = null!;
 
+    private TileSelector _tileSelector = null!;
+
     private Origin _origin = null!;
 
     private PlayerEntity _player = null!;
@@ -25,6 +27,14 @@ public class GameScene : Scene
     {
         WorldGenerator generator = new (Content);
         _world = generator.Generate ();
+
+        _tileSelector = new TileSelector ()
+        {
+            Input = Input,
+            World = _world
+        };
+
+        _tileSelector.SetHandler (new DefaultTileInteractionHandler (_world));
 
         base.LoadContent ();
     }
@@ -49,6 +59,7 @@ public class GameScene : Scene
     public override void Update (GameTime gameTime)
     {
         _world.Update (gameTime);
+        _tileSelector.Update (gameTime);
 
         base.Update (gameTime);
     }

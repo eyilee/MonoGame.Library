@@ -7,6 +7,8 @@ public interface IGridWorld
 {
     public Vector2 CoordToWorldPosition (Coord coord);
 
+    public Vector2 CoordToCenterWorldPosition (Coord coord);
+
     public Coord WorldPositionToCoord (Vector2 worldPosition);
 
     public IGridCell? GetCell (Coord coord);

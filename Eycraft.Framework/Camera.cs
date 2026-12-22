@@ -12,33 +12,81 @@ public class Camera
         set => EycraftGame.MainCamera = value;
     }
 
+    private readonly GraphicsDevice _graphicsDevice;
+
     public int Width => _graphicsDevice.Viewport.Width;
 
     public int Height => _graphicsDevice.Viewport.Height;
+
+    private Vector2 _position = Vector2.Zero;
 
     public Vector2 Position
     {
         get => _position;
         set
         {
-            _position = value;
-
-            if (WorldBoundsEnabled)
+            if (_position != value)
             {
-                ClampPositionToWorldBounds ();
+                _position = value;
+
+                if (WorldBoundsEnabled)
+                {
+                    ClampPositionToWorldBounds ();
+                }
+
+                _dirty = true;
             }
         }
     }
 
-    public Vector2 Origin { get; set; } = Vector2.Zero;
+    private Vector2 _origin = Vector2.Zero;
 
-    public float Rotation { get; set; }
+    public Vector2 Origin
+    {
+        get => _origin;
+        set
+        {
+            if (_origin != value)
+            {
+                _origin = value;
+                _dirty = true;
+            }
+        }
+    }
+
+    private float _rotation = 0f;
+
+    public float Rotation
+    {
+        get => _rotation;
+        set
+        {
+            if (_rotation != value)
+            {
+                _rotation = value;
+                _dirty = true;
+            }
+        }
+    }
+
+    private float _zoom = 1f;
 
     public float Zoom
     {
         get => _zoom;
-        set => _zoom = float.Clamp (value, _minZoom, _maxZoom);
+        set
+        {
+            value = float.Clamp (value, _minZoom, _maxZoom);
+
+            if (_zoom != value)
+            {
+                _zoom = value;
+                _dirty = true;
+            }
+        }
     }
+
+    private float _minZoom = 1f;
 
     public float MinZoom
     {
@@ -47,8 +95,11 @@ public class Camera
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero (value, nameof (value));
             _minZoom = float.Min (value, _maxZoom);
+            Zoom = _zoom;
         }
     }
+
+    private float _maxZoom = float.MaxValue;
 
     public float MaxZoom
     {
@@ -57,22 +108,50 @@ public class Camera
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero (value, nameof (value));
             _maxZoom = float.Max (value, _minZoom);
+            Zoom = _zoom;
         }
+    }
+
+    private Matrix _viewMatrix = Matrix.Identity;
+
+    public Matrix ViewMatrix
+    {
+        get
+        {
+            UpdateMatrices ();
+            return _viewMatrix;
+        }
+    }
+
+    private Matrix _inverseViewMatrix = Matrix.Identity;
+
+    public Matrix InverseViewMatrix
+    {
+        get
+        {
+            UpdateMatrices ();
+            return _inverseViewMatrix;
+        }
+    }
+
+    private void UpdateMatrices ()
+    {
+        if (!_dirty)
+        {
+            return;
+        }
+
+        _dirty = false;
+
+        _viewMatrix = GetViewMatrix ();
+        _inverseViewMatrix = Matrix.Invert (_viewMatrix);
     }
 
     public bool WorldBoundsEnabled { get; private set; }
 
     public Rectangle WorldBounds { get; private set; } = Rectangle.Empty;
 
-    private readonly GraphicsDevice _graphicsDevice;
-
-    private Vector2 _position = Vector2.Zero;
-
-    private float _zoom = 1f;
-
-    private float _minZoom = 1f;
-
-    private float _maxZoom = float.MaxValue;
+    private bool _dirty = true;
 
     public Camera (GraphicsDevice graphicsDevice)
     {
@@ -98,10 +177,10 @@ public class Camera
 
     public Matrix GetViewMatrix ()
     {
-        return Matrix.CreateTranslation (-_position.X, -_position.Y, 0f) *
+        return Matrix.CreateTranslation (-Position.X, -Position.Y, 0f) *
             Matrix.CreateTranslation (-Origin.X, -Origin.Y, 0f) *
             Matrix.CreateRotationZ (Rotation) *
-            Matrix.CreateScale (_zoom, _zoom, 1f) *
+            Matrix.CreateScale (Zoom, Zoom, 1f) *
             Matrix.CreateTranslation (Origin.X, Origin.Y, 0f);
     }
 
@@ -128,22 +207,34 @@ public class Camera
 
     private void ClampPositionToWorldBounds ()
     {
-        Vector2 cameraSize = new (Width / _zoom, Height / _zoom);
+        Vector2 cameraSize = new (Width / Zoom, Height / Zoom);
 
         if (WorldBounds.Width < cameraSize.X || WorldBounds.Height < cameraSize.Y)
         {
-            _position = WorldBounds.Center.ToVector2 () - Origin;
+            _position = WorldBounds.Center.ToVector2 () - cameraSize / 2f;
             return;
         }
 
-        Matrix inverseViewMatrix = Matrix.Invert (GetViewMatrix ());
-        Vector2 cameraWorldMin = Vector2.Transform (Vector2.Zero, inverseViewMatrix);
+        Matrix viewMatrix = Matrix.CreateTranslation (-Position.X, -Position.Y, 0f) *
+            Matrix.CreateTranslation (-Origin.X, -Origin.Y, 0f) *
+            Matrix.CreateScale (Zoom, Zoom, 1f) *
+            Matrix.CreateTranslation (Origin.X, Origin.Y, 0f);
+
+        Vector2 cameraWorldMin = Vector2.Transform (Vector2.Zero, Matrix.Invert (viewMatrix));
 
         Vector2 worldBoundsMin = new (WorldBounds.Left, WorldBounds.Top);
         Vector2 worldBoundsMax = new (WorldBounds.Right, WorldBounds.Bottom);
 
-        Vector2 positionOffset = _position - cameraWorldMin;
+        _position = Vector2.Clamp (cameraWorldMin, worldBoundsMin, worldBoundsMax - cameraSize);
+    }
 
-        _position = Vector2.Clamp (cameraWorldMin, worldBoundsMin, worldBoundsMax - cameraSize) + positionOffset;
+    public Vector2 ScreenToWorld (Vector2 screenPosition)
+    {
+        return Vector2.Transform (screenPosition, InverseViewMatrix);
+    }
+
+    public Vector2 WorldToScreen (Vector2 worldPosition)
+    {
+        return Vector2.Transform (worldPosition, ViewMatrix);
     }
 }

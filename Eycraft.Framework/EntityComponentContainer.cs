@@ -158,6 +158,9 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
 
         foreach (EntityComponent component in components)
         {
+            UnregisterUpdate (component);
+            UnregisterDraw (component);
+
             component.Destroy ();
 
             if (component is IDisposable disposable)
@@ -187,6 +190,9 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
 
         if (components.Contains (component))
         {
+            UnregisterUpdate (component);
+            UnregisterDraw (component);
+
             component.Destroy ();
 
             if (component is IDisposable disposable)
@@ -249,6 +255,9 @@ public sealed class EntityComponentContainer (Entity owner) : IDisposable
             {
                 foreach (EntityComponent component in components)
                 {
+                    UnregisterUpdate (component);
+                    UnregisterDraw (component);
+
                     component.Destroy ();
 
                     if (component is IDisposable disposable)

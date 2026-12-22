@@ -14,7 +14,11 @@ public class MouseListener
 
     private MouseState _currentState;
 
+    public MouseState CurrentState => _currentState;
+
     private MouseState _previousState;
+
+    public MouseState PreviousState => _previousState;
 
     // TODO: Make configurable
     public int DoubleClickMilliseconds { get; set; } = 300;
