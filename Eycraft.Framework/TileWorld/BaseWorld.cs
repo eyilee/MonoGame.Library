@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Eycraft.Framework.TileWorld;
 
@@ -29,12 +30,33 @@ public class BaseWorld<TCell> (Entity entity) : EntityComponent (entity), IGridW
 
     public Coord WorldPositionToCoord (Vector2 worldPosition)
     {
-        return new Coord ((int)(worldPosition.X / CellWidth), (int)(worldPosition.Y / CellHeight));
+        return new Coord ((int)float.Floor (worldPosition.X / CellWidth), (int)float.Floor (worldPosition.Y / CellHeight));
     }
 
     public IGridCell? GetCell (Coord coord)
     {
         return Cells[coord.X, coord.Y];
+    }
+
+    public bool TryGetCell (Coord coord, [NotNullWhen (true)] out IGridCell? cell)
+    {
+        cell = GetCell (coord);
+
+        return cell != null;
+    }
+
+    public IGridCell? GetCell (Vector2 worldPosition)
+    {
+        Coord coord = WorldPositionToCoord (worldPosition);
+
+        return GetCell (coord);
+    }
+
+    public bool TryGetCell (Vector2 worldPosition, [NotNullWhen (true)] out IGridCell? cell)
+    {
+        Coord coord = WorldPositionToCoord (worldPosition);
+
+        return TryGetCell (coord, out cell);
     }
 
     public void AddOccupant (TileOccupied occupant)

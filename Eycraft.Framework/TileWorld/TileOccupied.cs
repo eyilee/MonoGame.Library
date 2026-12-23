@@ -56,6 +56,7 @@ public class TileOccupied (Entity entity) : EntityComponent (entity)
         LeaveCell ();
 
         _cell = cell;
+        _cell?.AddOccupant (this);
 
         OnEnterCell?.Invoke (cell);
     }
@@ -69,6 +70,7 @@ public class TileOccupied (Entity entity) : EntityComponent (entity)
 
         OnLeaveCell?.Invoke (_cell);
 
+        _cell.RemoveOccupant (this);
         _cell = null;
     }
 
