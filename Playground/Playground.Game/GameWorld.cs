@@ -48,7 +48,7 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
         _factories.Add (typeof (T), factory);
     }
 
-    public T Spawn<T> (Vector2 position) where T : GameEntity
+    public T? Spawn<T> (int id, Vector2 position) where T : GameEntity
     {
         if (!_factories.TryGetValue (typeof (T), out object? value))
         {
@@ -57,8 +57,31 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
 
         IGameEntityFactory<T>? factory = value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
 
-        T entity = factory.Create (position);
-        entity.EnterWorld (this);
+        if (factory.TryCreate (id, out T? entity))
+        {
+            entity.Transform.Position = position;
+            entity.EnterWorld (this);
+        }
+
+        return entity;
+    }
+
+    public T? Spawn<T> (Vector2 position) where T : GameEntity
+    {
+        if (!_factories.TryGetValue (typeof (T), out object? value))
+        {
+            throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+        }
+
+        IGameEntityFactory<T>? factory = value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+
+        T? entity = factory.Create ();
+
+        if (entity != null)
+        {
+            entity.Transform.Position = position;
+            entity.EnterWorld (this);
+        }
 
         return entity;
     }

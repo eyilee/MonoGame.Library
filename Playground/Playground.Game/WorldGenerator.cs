@@ -10,7 +10,7 @@ public class WorldGenerator (ContentManager content)
 
     public GameWorld Generate ()
     {
-        Entity worldEntity = Entity.Create ();
+        Entity worldEntity = new ();
         GameWorld world = worldEntity.AddComponent<GameWorld> ();
         world.Initialize (32, 32, 32, 32);
 

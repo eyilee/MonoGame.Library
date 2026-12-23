@@ -15,7 +15,7 @@ public class DefaultTileInteractionHandler (GameWorld world) : ITileInteractionH
 
     public void OnEnable ()
     {
-        _entity = Entity.Create ();
+        _entity = new Entity ();
         _shape = _entity.AddComponent<SdfRectangle> ();
         _shape.Color = Color.Red;
         _shape.Size = new Vector2 (32f, 32f);
@@ -52,7 +52,7 @@ public class DefaultTileInteractionHandler (GameWorld world) : ITileInteractionH
 
         if (position.HasValue)
         {
-            _world.Spawn<Grass> (position.Value);
+            _world.Spawn<Grass> (1, position.Value);
         }
     }
 

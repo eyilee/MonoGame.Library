@@ -9,8 +9,7 @@ public class GenerateStep_Initialize : GenerateStep
     {
         ArgumentNullException.ThrowIfNull (_world, nameof (_world));
 
-        GrassFactory grassFactory = new ();
-        grassFactory.LoadContent (content);
+        GrassFactory grassFactory = new (content);
         _world.RegisterFactory (grassFactory);
     }
 

@@ -15,7 +15,8 @@ public class PlayerActor (Entity entity) : EntityComponent (entity)
 
     public override void Awake ()
     {
-        Entity textEntity = Entity.Create (Transform);
+        Entity textEntity = new ();
+        textEntity.Transform.SetParent (Transform);
         textEntity.Transform.LocalPosition = new Vector2 (0f, -24f);
 
         Text text = textEntity.AddComponent<Text> ();
@@ -23,7 +24,8 @@ public class PlayerActor (Entity entity) : EntityComponent (entity)
         text.Value = "Eyi";
         text.OriginAlignment = OriginAlignment.BottomCenter;
 
-        Entity spriteEntity = Entity.Create (Transform);
+        Entity spriteEntity = new ();
+        spriteEntity.Transform.SetParent (Transform);
         spriteEntity.Transform.LocalPosition = Vector2.Zero;
 
         _sprite = spriteEntity.AddComponent<AnimatedSprite> ();

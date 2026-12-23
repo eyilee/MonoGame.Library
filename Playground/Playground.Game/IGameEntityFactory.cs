@@ -1,11 +1,10 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
+﻿using System.Diagnostics.CodeAnalysis;
 
 namespace Playground.Game;
 
 public interface IGameEntityFactory<T> where T : GameEntity
 {
-    public void LoadContent (ContentManager content);
+    public bool TryCreate (int id, [NotNullWhen (true)] out T? entity);
 
-    public T Create (Vector2 position);
+    public T? Create ();
 }

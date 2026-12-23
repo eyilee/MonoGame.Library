@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Playground.Game.Character;
+using Playground.Game.Data;
 using Playground.Game.Shapes;
 
 namespace Playground.Game;
@@ -20,6 +21,8 @@ public class GameScene : Scene
 
     public override void Initialize ()
     {
+        GameData.Initialize ();
+
         base.Initialize ();
     }
 

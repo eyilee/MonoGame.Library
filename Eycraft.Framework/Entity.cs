@@ -26,20 +26,6 @@ public class Entity : IDisposable
         }
     }
 
-    public static Entity Create (Transform? parent = null) => Create<Entity> (parent);
-
-    public static T Create<T> (Transform? parent = null) where T : Entity, new()
-    {
-        T entity = new ();
-
-        if (parent != null)
-        {
-            entity.Transform.SetParent (parent);
-        }
-
-        return entity;
-    }
-
     public bool IsExisting () => !_disposed;
 
     public EntityComponent? GetComponent (Type type) => _components.GetComponent (type);

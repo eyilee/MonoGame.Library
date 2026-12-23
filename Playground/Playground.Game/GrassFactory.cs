@@ -1,32 +1,27 @@
-﻿using Eycraft.Framework;
-using Eycraft.Framework.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
-using System;
+﻿using Microsoft.Xna.Framework.Content;
+using Playground.Game.Data;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Playground.Game;
 
-public class GrassFactory : IGameEntityFactory<Grass>
+public class GrassFactory (ContentManager content) : IGameEntityFactory<Grass>
 {
-    private SpriteSheet? _milk_grass;
+    public ContentManager Content => content;
 
-    private TextureRegion? _grass;
-
-    public void LoadContent (ContentManager content)
+    public bool TryCreate (int id, [NotNullWhen (true)] out Grass? grass)
     {
-        _milk_grass = content.Load<SpriteSheet> ("milk_grass");
-        ArgumentNullException.ThrowIfNull (_milk_grass, nameof (_milk_grass));
+        grass = default;
 
-        _grass = _milk_grass.GetRegion ("grass");
-        ArgumentNullException.ThrowIfNull (_grass, nameof (_grass));
+        GrassQueryRow? row = GameData.Query<GrassQueryTable, GrassQueryRow> (id);
+
+        if (row != null)
+        {
+            grass = new Grass (row);
+            grass.LoadContent (Content);
+        }
+
+        return grass != null;
     }
 
-    public Grass Create (Vector2 position)
-    {
-        Grass grass = Entity.Create<Grass> ();
-        grass.Transform.Position = position;
-        grass.Sprite.Region = _grass;
-
-        return grass;
-    }
+    public Grass? Create () => null;
 }
