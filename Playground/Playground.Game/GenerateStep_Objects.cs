@@ -4,18 +4,20 @@ using System;
 
 namespace Playground.Game;
 
-public class GenerateStep_Objects : GenerateStep
+public class GenerateStep_Objects (GameWorld world) : GenerateStep (world)
 {
+    public override void Initialize ()
+    {
+    }
+
     public override void LoadContent (ContentManager content)
     {
     }
 
     public override void Run ()
     {
-        ArgumentNullException.ThrowIfNull (_world, nameof (_world));
-
-        int width = _world.Width;
-        int height = _world.Height;
+        int width = World.Width;
+        int height = World.Height;
 
         Random random = new (Environment.TickCount);
 
@@ -23,7 +25,7 @@ public class GenerateStep_Objects : GenerateStep
         {
             for (int y = 0; y < height; y++)
             {
-                GameCell? cell = _world.Cells[x, y];
+                GameCell? cell = World.Cells[x, y];
 
                 if (cell == null || cell.Value == 0)
                 {
@@ -32,7 +34,7 @@ public class GenerateStep_Objects : GenerateStep
 
                 if (random.NextDouble () < 0.05)
                 {
-                    _world.Spawn<Grass> (_world.CoordToCenterWorldPosition (new Coord (x, y)));
+                    World.TrySpawn<Grass> (1, World.CoordToCenterWorldPosition (new Coord (x, y)));
                 }
             }
         }

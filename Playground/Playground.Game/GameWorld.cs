@@ -48,16 +48,25 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
         _factories.Add (typeof (T), factory);
     }
 
-    public T? Spawn<T> (int id, Vector2 position) where T : GameEntity
+    public bool CanSpawn<T> (int id, Vector2 position) where T : GameEntity
     {
-        if (!_factories.TryGetValue (typeof (T), out object? value))
-        {
-            throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
-        }
+        IGameEntityFactory<T> factory = GetFactory<T> ();
 
-        IGameEntityFactory<T>? factory = value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+        return factory.CanCreate (id, position);
+    }
 
-        if (factory.TryCreate (id, out T? entity))
+    public bool CanSpawn<T> (Vector2 position) where T : GameEntity
+    {
+        IGameEntityFactory<T> factory = GetFactory<T> ();
+
+        return factory.CanCreate (position);
+    }
+
+    public T? TrySpawn<T> (int id, Vector2 position) where T : GameEntity
+    {
+        IGameEntityFactory<T> factory = GetFactory<T> ();
+
+        if (factory.TryCreate (id, position, out T? entity))
         {
             entity.Transform.Position = position;
             entity.EnterWorld (this);
@@ -66,23 +75,26 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
         return entity;
     }
 
-    public T? Spawn<T> (Vector2 position) where T : GameEntity
+    public T? TrySpawn<T> (Vector2 position) where T : GameEntity
     {
-        if (!_factories.TryGetValue (typeof (T), out object? value))
-        {
-            throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
-        }
+        IGameEntityFactory<T> factory = GetFactory<T> ();
 
-        IGameEntityFactory<T>? factory = value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
-
-        T? entity = factory.Create ();
-
-        if (entity != null)
+        if (factory.TryCreate (position, out T? entity))
         {
             entity.Transform.Position = position;
             entity.EnterWorld (this);
         }
 
         return entity;
+    }
+
+    private IGameEntityFactory<T> GetFactory<T> () where T : GameEntity
+    {
+        if (!_factories.TryGetValue (typeof (T), out object? value))
+        {
+            throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+        }
+
+        return value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
     }
 }

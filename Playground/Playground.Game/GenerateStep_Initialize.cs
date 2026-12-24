@@ -3,14 +3,16 @@ using System;
 
 namespace Playground.Game;
 
-public class GenerateStep_Initialize : GenerateStep
+public class GenerateStep_Initialize (GameWorld world) : GenerateStep (world)
 {
+    public override void Initialize ()
+    {
+    }
+
     public override void LoadContent (ContentManager content)
     {
-        ArgumentNullException.ThrowIfNull (_world, nameof (_world));
-
-        GrassFactory grassFactory = new (content);
-        _world.RegisterFactory (grassFactory);
+        GrassFactory grassFactory = new (content, World);
+        World.RegisterFactory (grassFactory);
     }
 
     public override void Run ()

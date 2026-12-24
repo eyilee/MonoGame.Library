@@ -15,13 +15,13 @@ public class WorldGenerator (ContentManager content)
         world.Initialize (32, 32, 32, 32);
 
         List<GenerateStep> generateSteps = [];
-        generateSteps.Add (new GenerateStep_Initialize ());
-        generateSteps.Add (new GenerateStep_Ground ());
-        generateSteps.Add (new GenerateStep_Objects ());
+        generateSteps.Add (new GenerateStep_Initialize (world));
+        generateSteps.Add (new GenerateStep_Ground (world));
+        generateSteps.Add (new GenerateStep_Objects (world));
 
         foreach (GenerateStep generateStep in generateSteps)
         {
-            generateStep.Initialize (world);
+            generateStep.Initialize ();
             generateStep.LoadContent (_content);
             generateStep.Run ();
         }

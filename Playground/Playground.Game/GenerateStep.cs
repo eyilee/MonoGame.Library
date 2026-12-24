@@ -1,13 +1,14 @@
-﻿using Eycraft.Framework.TileWorld;
+﻿using Microsoft.Xna.Framework.Content;
 
 namespace Playground.Game;
 
-public abstract class GenerateStep : BaseGenerateStep<GameWorld>
+public abstract class GenerateStep (GameWorld world)
 {
-    protected GameWorld? _world;
+    public GameWorld World => world;
 
-    public override void Initialize (GameWorld world)
-    {
-        _world = world;
-    }
+    public abstract void Initialize ();
+
+    public abstract void LoadContent (ContentManager content);
+
+    public abstract void Run ();
 }

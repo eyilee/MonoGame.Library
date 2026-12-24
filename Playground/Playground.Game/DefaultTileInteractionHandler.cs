@@ -52,7 +52,7 @@ public class DefaultTileInteractionHandler (GameWorld world) : ITileInteractionH
 
         if (position.HasValue)
         {
-            _world.Spawn<Grass> (1, position.Value);
+            _world.TrySpawn<Grass> (1, position.Value);
         }
     }
 
