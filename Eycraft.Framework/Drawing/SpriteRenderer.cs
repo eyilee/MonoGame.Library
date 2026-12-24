@@ -1,11 +1,19 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace Eycraft.Framework.Drawing;
 
-public class Sprite : Renderable
+public class SpriteRenderer : Renderable
 {
+    public enum SpritePlaybackState
+    {
+        Stopped,
+        Playing,
+        Paused
+    }
+
     private TextureRegion? _region;
 
     public TextureRegion? Region
@@ -13,13 +21,21 @@ public class Sprite : Renderable
         get => _region;
         set
         {
-            if (!ReferenceEquals (_region, value))
-            {
-                _region = value;
-                AlignOrigin ();
-                _dirty = true;
-            }
+            Stop ();
+            SetRegion (value);
         }
+    }
+
+    private void SetRegion (TextureRegion? region)
+    {
+        if (ReferenceEquals (_region, region))
+        {
+            return;
+        }
+
+        _region = region;
+        AlignOrigin ();
+        _dirty = true;
     }
 
     private Vector2 _offset = Vector2.Zero;
@@ -108,7 +124,6 @@ public class Sprite : Renderable
             if (_origin != value)
             {
                 _origin = value;
-                AlignOrigin ();
                 _dirty = true;
             }
         }
@@ -160,9 +175,21 @@ public class Sprite : Renderable
         }
     }
 
+    private SpritePlaybackState _playbackState = SpritePlaybackState.Stopped;
+
+    public bool IsPlaying => _playbackState == SpritePlaybackState.Playing;
+
+    public bool IsPaused => _playbackState == SpritePlaybackState.Paused;
+
+    private SpriteAnimation? _currentAnimation;
+
+    private int _currentFrame = 0;
+
+    private float _elapsedTime = 0f;
+
     private bool _dirty = true;
 
-    public Sprite (Entity entity) : base (entity)
+    public SpriteRenderer (Entity entity) : base (entity)
     {
         Material = Material.Sprite;
     }
@@ -277,5 +304,60 @@ public class Sprite : Renderable
         }
 
         collector.Enqueue (RenderCommand.CreateSingleTexture (Material, Mesh, Region.Texture, SortingLayer, SortingOrder));
+    }
+
+    public void Play (SpriteAnimation animation, TimeSpan? time = null)
+    {
+        if (animation.Frames.Count == 0)
+        {
+            return;
+        }
+
+        _currentAnimation = animation;
+
+        int index = animation.EvaluteFrame (time.HasValue ? (float)time.Value.TotalMilliseconds : 0f);
+        _currentFrame = index >= 0 ? index : 0;
+        SetRegion (animation.Frames[_currentFrame].Region);
+
+        _playbackState = SpritePlaybackState.Playing;
+    }
+
+    public void Stop ()
+    {
+        _currentFrame = 0;
+        _elapsedTime = 0f;
+        _playbackState = SpritePlaybackState.Stopped;
+    }
+
+    public void Pause ()
+    {
+        _playbackState = SpritePlaybackState.Paused;
+    }
+
+    public void Resume ()
+    {
+        _playbackState = SpritePlaybackState.Playing;
+    }
+
+    public override void Update (GameTime gameTime)
+    {
+        if (!IsPlaying)
+        {
+            return;
+        }
+
+        if (_currentAnimation == null || _currentAnimation.Frames.Count <= 1)
+        {
+            return;
+        }
+
+        _elapsedTime += (float)gameTime.ElapsedGameTime.TotalMilliseconds;
+
+        while (_elapsedTime >= _currentAnimation.Frames[_currentFrame].Duration.TotalMilliseconds)
+        {
+            _elapsedTime -= (float)_currentAnimation.Frames[_currentFrame].Duration.TotalMilliseconds;
+            _currentFrame = (_currentFrame + 1) % _currentAnimation.Frames.Count;
+            SetRegion (_currentAnimation.Frames[_currentFrame].Region);
+        }
     }
 }

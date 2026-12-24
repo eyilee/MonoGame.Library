@@ -7,7 +7,9 @@ namespace Playground.Game.Character;
 
 public class PlayerActor (Entity entity) : EntityComponent (entity)
 {
-    private AnimatedSprite? _sprite;
+    private SpriteRenderer? _spriteRenderer;
+
+    private SpriteSheet? _spriteSheet;
 
     private Direction _direction = new (Direction.Down);
 
@@ -28,16 +30,17 @@ public class PlayerActor (Entity entity) : EntityComponent (entity)
         spriteEntity.Transform.SetParent (Transform);
         spriteEntity.Transform.LocalPosition = Vector2.Zero;
 
-        _sprite = spriteEntity.AddComponent<AnimatedSprite> ();
-        _sprite.PreferredSize = new Vector2 (32f, 32f);
-        _sprite.OriginAlignment = OriginAlignment.Center;
-        _sprite.SpriteSheet = EycraftGame.Content.Load<SpriteSheet> ("teemo");
-        _sprite.PlayAnimation ("idle_down");
+        _spriteRenderer = spriteEntity.AddComponent<SpriteRenderer> ();
+        _spriteRenderer.PreferredSize = new Vector2 (32f, 32f);
+        _spriteRenderer.OriginAlignment = OriginAlignment.Center;
+        _spriteSheet = EycraftGame.Content.Load<SpriteSheet> ("teemo");
+
+        UpdateActor ();
     }
 
     public void UpdateActor (Direction direction, bool isMoving)
     {
-        if (_sprite == null)
+        if (_spriteRenderer == null)
         {
             return;
         }
@@ -47,23 +50,40 @@ public class PlayerActor (Entity entity) : EntityComponent (entity)
             _direction = direction;
             _isMoving = isMoving;
 
-            switch (direction.Value)
-            {
-                case Direction.Up:
-                    _sprite.PlayAnimation (isMoving ? "walk_up" : "idle_up");
-                    break;
-                case Direction.Down:
-                    _sprite.PlayAnimation (isMoving ? "walk_down" : "idle_down");
-                    break;
-                case Direction.Left:
-                    _sprite.PlayAnimation (isMoving ? "walk_left" : "idle_left");
-                    break;
-                case Direction.Right:
-                    _sprite.PlayAnimation (isMoving ? "walk_right" : "idle_right");
-                    break;
-                default:
-                    break;
-            }
+            UpdateActor ();
+        }
+    }
+
+    private void UpdateActor ()
+    {
+        if (_spriteRenderer == null || _spriteSheet == null)
+        {
+            return;
+        }
+
+        SpriteAnimation? animation = _spriteSheet.GetAnimation ("idle_down");
+
+        switch (_direction.Value)
+        {
+            case Direction.Up:
+                animation = _spriteSheet.GetAnimation (_isMoving ? "walk_up" : "idle_up");
+                break;
+            case Direction.Down:
+                animation = _spriteSheet.GetAnimation (_isMoving ? "walk_down" : "idle_down");
+                break;
+            case Direction.Left:
+                animation = _spriteSheet.GetAnimation (_isMoving ? "walk_left" : "idle_left");
+                break;
+            case Direction.Right:
+                animation = _spriteSheet.GetAnimation (_isMoving ? "walk_right" : "idle_right");
+                break;
+            default:
+                break;
+        }
+
+        if (animation != null)
+        {
+            _spriteRenderer.Play (animation);
         }
     }
 }

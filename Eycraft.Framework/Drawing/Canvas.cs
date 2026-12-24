@@ -6,7 +6,7 @@ using System.Diagnostics;
 
 namespace Eycraft.Framework.Drawing;
 
-public class Canvas (Entity entity) : Sprite (entity), IDisposable
+public class Canvas (Entity entity) : SpriteRenderer (entity), IDisposable
 {
     public int Width { get; private set; }
 

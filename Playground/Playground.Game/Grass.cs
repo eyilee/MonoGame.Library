@@ -3,7 +3,6 @@ using Eycraft.Framework.Graphics;
 using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework.Content;
 using Playground.Game.Data;
-using System;
 
 namespace Playground.Game;
 
@@ -13,9 +12,9 @@ public class Grass : GameEntity
 
     public GrassQueryRow Row => _row;
 
-    private readonly Sprite _sprite;
+    private readonly SpriteRenderer _sprite;
 
-    public Sprite Sprite => _sprite;
+    public SpriteRenderer Sprite => _sprite;
 
     private readonly TileOccupied _tileOccupied;
 
@@ -25,7 +24,7 @@ public class Grass : GameEntity
     {
         _row = row;
 
-        _sprite = AddComponent<Sprite> ();
+        _sprite = AddComponent<SpriteRenderer> ();
         _sprite.OriginAlignment = OriginAlignment.Center;
 
         _tileOccupied = AddComponent<TileOccupied> ();
