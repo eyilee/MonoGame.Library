@@ -21,4 +21,5 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Eycraft.Framework.Content.Pipeline\Eycraft.Framework.Content.Pipeline.csproj" />
   </ItemGroup>
+  <ProjectExtensions><VisualStudio><UserProperties assets_4grass_1sprite__JsonSchema="" /></VisualStudio></ProjectExtensions>
 </Project>

@@ -12,9 +12,9 @@ public class Grass : GameEntity
 
     public GrassQueryRow Row => _row;
 
-    private readonly SpriteRenderer _sprite;
+    private readonly SpriteRenderer _spriteRenderer;
 
-    public SpriteRenderer Sprite => _sprite;
+    public SpriteRenderer SpriteRenderer => _spriteRenderer;
 
     private readonly TileOccupied _tileOccupied;
 
@@ -24,8 +24,8 @@ public class Grass : GameEntity
     {
         _row = row;
 
-        _sprite = AddComponent<SpriteRenderer> ();
-        _sprite.OriginAlignment = OriginAlignment.Center;
+        _spriteRenderer = AddComponent<SpriteRenderer> ();
+        _spriteRenderer.OriginAlignment = OriginAlignment.Center;
 
         _tileOccupied = AddComponent<TileOccupied> ();
     }
@@ -36,11 +36,13 @@ public class Grass : GameEntity
 
         if (tokens.Length == 1)
         {
+            Sprite sprite = content.Load<Sprite> (tokens[0]);
+            _spriteRenderer.Region = sprite.Region;
         }
         else if (tokens.Length == 2)
         {
             SpriteSheet spriteSheet = content.Load<SpriteSheet> (tokens[0]);
-            _sprite.Region = spriteSheet.GetRegion (tokens[1]);
+            _spriteRenderer.Region = spriteSheet.GetRegion (tokens[1]);
         }
     }
 

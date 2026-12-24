@@ -32,7 +32,7 @@ public static class GameData
     public static void Initialize ()
     {
         GrassQueryTable grassQueryTable = new ();
-        grassQueryTable.AddRow (new GrassQueryRow { GrassId = 1, Name = "normal_grass", Texture = "milk_grass,grass" });
+        grassQueryTable.AddRow (new GrassQueryRow { GrassId = 1, Name = "normal_grass", Texture = "grass" });
 
         AddTable (grassQueryTable);
     }

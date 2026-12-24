@@ -14,6 +14,8 @@ public class Builder : ContentBuilder
 
         contentCollection.Include<WildcardRule> ("**.fx");
 
+        contentCollection.Include<WildcardRule> ("**.sprite", new SpriteImporter (), new SpriteProcessor ());
+
         contentCollection.Include<WildcardRule> ("**.spritesheet", new SpriteSheetImporter (), new SpriteSheetProcessor ());
 
         contentCollection.Include<WildcardRule> ("**.tileset", new TilesetImporter (), new TilesetProcessor ());
