@@ -28,6 +28,7 @@ public class Plant : WorldEntity
     public Plant (Entity entity) : base (entity)
     {
         _spriteRenderer = AddComponent<SpriteRenderer> ();
+        _spriteRenderer.PreferredSize = new Vector2 (24f, 24f);
         _spriteRenderer.OriginAlignment = OriginAlignment.Center;
     }
 

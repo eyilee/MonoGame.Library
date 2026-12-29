@@ -1,4 +1,6 @@
-﻿namespace Playground.Game.Data;
+﻿using Playground.Game.Content;
+
+namespace Playground.Game.Data;
 
 public class GrassQueryRow : QueryRow
 {

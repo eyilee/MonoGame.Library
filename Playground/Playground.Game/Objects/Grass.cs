@@ -1,6 +1,7 @@
 ﻿using Eycraft.Framework;
 using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Graphics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Playground.Game.Content;
 using Playground.Game.Data;
@@ -22,6 +23,7 @@ public class Grass : WorldEntity
     public Grass (Entity entity) : base (entity)
     {
         _spriteRenderer = AddComponent<SpriteRenderer> ();
+        _spriteRenderer.PreferredSize = new Vector2 (24f, 24f);
         _spriteRenderer.OriginAlignment = OriginAlignment.Center;
     }
 

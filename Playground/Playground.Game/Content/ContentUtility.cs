@@ -1,6 +1,5 @@
 ﻿using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
-using Playground.Game.Data;
 
 namespace Playground.Game.Content;
 
