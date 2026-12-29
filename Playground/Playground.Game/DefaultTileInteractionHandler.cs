@@ -2,12 +2,13 @@
 using Eycraft.Framework.Drawing;
 using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework;
+using Playground.Game.Objects;
 
 namespace Playground.Game;
 
-public class DefaultTileInteractionHandler (GameWorld world) : ITileInteractionHandler
+public class DefaultTileInteractionHandler (World world) : ITileInteractionHandler
 {
-    private readonly GameWorld _world = world;
+    private readonly World _world = world;
 
     private Entity? _entity;
 
@@ -52,7 +53,7 @@ public class DefaultTileInteractionHandler (GameWorld world) : ITileInteractionH
 
         if (position.HasValue)
         {
-            _world.TrySpawn<Grass> (1, position.Value);
+            _world.TrySpawn<Plant> ((tile.Coord.X % 2) + 1, position.Value);
         }
     }
 

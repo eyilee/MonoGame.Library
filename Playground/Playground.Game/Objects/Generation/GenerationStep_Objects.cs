@@ -2,9 +2,9 @@
 using Microsoft.Xna.Framework.Content;
 using System;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects.Generation;
 
-public class GenerateStep_Objects (GameWorld world) : GenerateStep (world)
+public class GenerationStep_Objects (World world) : GenerationStep (world)
 {
     public override void Initialize ()
     {
@@ -25,7 +25,7 @@ public class GenerateStep_Objects (GameWorld world) : GenerateStep (world)
         {
             for (int y = 0; y < height; y++)
             {
-                GameCell? cell = World.Cells[x, y];
+                WorldCell? cell = World.Cells[x, y];
 
                 if (cell == null || cell.Value == 0)
                 {

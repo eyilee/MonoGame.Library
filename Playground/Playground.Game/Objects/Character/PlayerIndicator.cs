@@ -2,7 +2,7 @@
 using Eycraft.Framework.Drawing;
 using Microsoft.Xna.Framework;
 
-namespace Playground.Game.Character;
+namespace Playground.Game.Objects.Character;
 
 public class PlayerIndicator (Entity entity) : EntityComponent (entity)
 {

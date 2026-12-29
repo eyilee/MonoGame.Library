@@ -1,23 +1,18 @@
 ﻿using Eycraft.Framework;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Playground.Game.Character;
 using Playground.Game.Data;
-using Playground.Game.Shapes;
+using Playground.Game.Objects;
+using Playground.Game.Objects.Character;
+using Playground.Game.Objects.Generation;
 
 namespace Playground.Game;
 
 public class GameScene : Scene
 {
-    private GameWorld _world = null!;
+    private World _world = null!;
 
     private TileSelector _tileSelector = null!;
-
-    private Origin _origin = null!;
-
-    private PlayerEntity _player = null!;
-
-    private CircleEntity _circle = null!;
 
     public override void Initialize ()
     {
@@ -46,17 +41,9 @@ public class GameScene : Scene
     {
         Vector2 position = new (EycraftGame.ScreenWidth / 2f, EycraftGame.ScreenHeight / 2f);
 
-        _origin = new Origin ();
-        _origin.Transform.Position = position;
-
-        _player = new PlayerEntity ();
-        _player.Transform.Position = position;
-
-        _circle = new CircleEntity ();
-        _circle.Transform.Position = position + new Vector2 (100f, 0f);
-
-        _player.EnterWorld (_world);
-        _circle.EnterWorld (_world);
+        Player player = new Entity ().AddComponent<Player> ();
+        player.Transform.Position = position;
+        player.EnterWorld (_world);
     }
 
     public override void Update (GameTime gameTime)

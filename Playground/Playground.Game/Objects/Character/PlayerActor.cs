@@ -3,7 +3,7 @@ using Eycraft.Framework.Drawing;
 using Eycraft.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace Playground.Game.Character;
+namespace Playground.Game.Objects.Character;
 
 public class PlayerActor (Entity entity) : EntityComponent (entity)
 {

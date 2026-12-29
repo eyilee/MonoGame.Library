@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects;
 
-public interface IGameEntityFactory<T> where T : GameEntity
+public interface IWorldEntityFactory<T> where T : WorldEntity
 {
     public bool CanCreate (int id, Vector2 position);
 

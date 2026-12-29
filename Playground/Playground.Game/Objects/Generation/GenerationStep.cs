@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework.Content;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects.Generation;
 
-public abstract class GenerateStep (GameWorld world)
+public abstract class GenerationStep (World world)
 {
-    public GameWorld World => world;
+    public World World => world;
 
     public abstract void Initialize ();
 

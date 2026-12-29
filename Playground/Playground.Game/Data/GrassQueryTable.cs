@@ -8,7 +8,7 @@ public class GrassQueryRow : QueryRow
 
     public string Name { get; set; } = string.Empty;
 
-    public string Texture { get; set; } = string.Empty;
+    public SpritePath SpritePath { get; set; }
 }
 
 public class GrassQueryTable : QueryTable<GrassQueryRow>

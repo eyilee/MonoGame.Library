@@ -6,17 +6,17 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects;
 
-public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
+public class World (Entity entity) : BaseWorld<WorldCell> (entity)
 {
     private readonly Dictionary<Type, object> _factories = [];
 
     private Tilemap? _tilemap;
 
-    private readonly HashSet<GameEntity> _entities = [];
+    private readonly HashSet<WorldEntity> _entities = [];
 
-    public IReadOnlyCollection<GameEntity> Entities => _entities;
+    public IReadOnlyCollection<WorldEntity> Entities => _entities;
 
     private readonly PhysicsWorld _physics = new ();
 
@@ -39,32 +39,32 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
         _physics.Update (gameTime);
     }
 
-    public void AddEntity (GameEntity entity) => _entities.Add (entity);
+    public void AddEntity (WorldEntity entity) => _entities.Add (entity);
 
-    public void RemoveEntity (GameEntity entity) => _entities.Remove (entity);
+    public void RemoveEntity (WorldEntity entity) => _entities.Remove (entity);
 
-    public void RegisterFactory<T> (IGameEntityFactory<T> factory) where T : GameEntity
+    public void RegisterFactory<T> (IWorldEntityFactory<T> factory) where T : WorldEntity
     {
         _factories.Add (typeof (T), factory);
     }
 
-    public bool CanSpawn<T> (int id, Vector2 position) where T : GameEntity
+    public bool CanSpawn<T> (int id, Vector2 position) where T : WorldEntity
     {
-        IGameEntityFactory<T> factory = GetFactory<T> ();
+        IWorldEntityFactory<T> factory = GetFactory<T> ();
 
         return factory.CanCreate (id, position);
     }
 
-    public bool CanSpawn<T> (Vector2 position) where T : GameEntity
+    public bool CanSpawn<T> (Vector2 position) where T : WorldEntity
     {
-        IGameEntityFactory<T> factory = GetFactory<T> ();
+        IWorldEntityFactory<T> factory = GetFactory<T> ();
 
         return factory.CanCreate (position);
     }
 
-    public T? TrySpawn<T> (int id, Vector2 position) where T : GameEntity
+    public T? TrySpawn<T> (int id, Vector2 position) where T : WorldEntity
     {
-        IGameEntityFactory<T> factory = GetFactory<T> ();
+        IWorldEntityFactory<T> factory = GetFactory<T> ();
 
         if (factory.TryCreate (id, position, out T? entity))
         {
@@ -75,9 +75,9 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
         return entity;
     }
 
-    public T? TrySpawn<T> (Vector2 position) where T : GameEntity
+    public T? TrySpawn<T> (Vector2 position) where T : WorldEntity
     {
-        IGameEntityFactory<T> factory = GetFactory<T> ();
+        IWorldEntityFactory<T> factory = GetFactory<T> ();
 
         if (factory.TryCreate (position, out T? entity))
         {
@@ -88,13 +88,13 @@ public class GameWorld (Entity entity) : BaseWorld<GameCell> (entity)
         return entity;
     }
 
-    private IGameEntityFactory<T> GetFactory<T> () where T : GameEntity
+    private IWorldEntityFactory<T> GetFactory<T> () where T : WorldEntity
     {
         if (!_factories.TryGetValue (typeof (T), out object? value))
         {
             throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
         }
 
-        return value as IGameEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
+        return value as IWorldEntityFactory<T> ?? throw new InvalidOperationException ($"No factory registered for {typeof (T).Name}.");
     }
 }

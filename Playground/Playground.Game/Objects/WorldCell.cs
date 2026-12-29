@@ -1,8 +1,8 @@
 ﻿using Eycraft.Framework.TileWorld;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects;
 
-public class GameCell : BaseCell
+public class WorldCell : BaseCell
 {
     public int Value { get; set; }
 }

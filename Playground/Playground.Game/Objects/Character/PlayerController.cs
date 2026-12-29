@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
-namespace Playground.Game.Character;
+namespace Playground.Game.Objects.Character;
 
 public class PlayerController (Entity entity) : EntityComponent (entity)
 {

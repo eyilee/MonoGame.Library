@@ -1,24 +1,20 @@
-﻿using Eycraft.Framework.Physics;
-using Eycraft.Framework.TileWorld;
+﻿using Eycraft.Framework;
+using Eycraft.Framework.Physics;
 
-namespace Playground.Game.Character;
+namespace Playground.Game.Objects.Character;
 
-public class PlayerEntity : GameEntity
+public class Player : WorldEntity
 {
     private readonly PhysicsBody _physicsBody;
 
     private readonly CircleCollider _collider;
 
-    private readonly TileOccupied _tileOccupied;
-
-    public PlayerEntity ()
+    public Player (Entity entity) : base (entity)
     {
         _physicsBody = AddComponent<PhysicsBody> ();
 
         _collider = _physicsBody.AddCollider<CircleCollider> ();
         _collider.Radius = 16f;
-
-        _tileOccupied = AddComponent<TileOccupied> ();
 
         AddComponent<PlayerActor> ();
         AddComponent<PlayerIndicator> ();
@@ -30,13 +26,11 @@ public class PlayerEntity : GameEntity
         if (World != null)
         {
             _physicsBody.AttachPhysics (World.Physics);
-            _tileOccupied.AttachWorld (World);
         }
     }
 
     protected override void OnLeaveWorld ()
     {
         _physicsBody.DetachPhysics ();
-        _tileOccupied.DetachWorld ();
     }
 }

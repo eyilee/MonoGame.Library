@@ -3,9 +3,9 @@ using Eycraft.Framework.Tilemap;
 using Microsoft.Xna.Framework.Content;
 using System;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects.Generation;
 
-public class GenerateStep_Ground (GameWorld world) : GenerateStep (world)
+public class GenerationStep_Ground (World world) : GenerationStep (world)
 {
     private Tileset? _tileset;
 
@@ -35,11 +35,11 @@ public class GenerateStep_Ground (GameWorld world) : GenerateStep (world)
         {
             for (int y = 0; y < height; y++)
             {
-                GameCell? gameTile = World.Cells[x, y];
+                WorldCell? cell = World.Cells[x, y];
 
-                if (gameTile != null)
+                if (cell != null)
                 {
-                    gameTile.Value = (int)float.Round (perlinNoise.Noise (x * frequency, y * frequency));
+                    cell.Value = (int)float.Round (perlinNoise.Noise (x * frequency, y * frequency));
                 }
             }
         }
@@ -59,11 +59,11 @@ public class GenerateStep_Ground (GameWorld world) : GenerateStep (world)
         }
     }
 
-    public static uint GetBlobTilesetMask (GameWorld world, int x, int y)
+    public static uint GetBlobTilesetMask (World world, int x, int y)
     {
         uint mask = 0;
 
-        GameCell? cell = world.Cells[x, y];
+        WorldCell? cell = world.Cells[x, y];
 
         if (cell == null || cell.Value != 0)
         {

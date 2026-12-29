@@ -1,16 +1,16 @@
-﻿using Eycraft.Framework.TileWorld;
+﻿using Eycraft.Framework;
+using Eycraft.Framework.TileWorld;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
-using Playground.Game.Data;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Playground.Game;
+namespace Playground.Game.Objects;
 
-public class GrassFactory (ContentManager content, GameWorld world) : IGameEntityFactory<Grass>
+public class GrassFactory (ContentManager content, World world) : IWorldEntityFactory<Grass>
 {
     public ContentManager Content => content;
 
-    public GameWorld World => world;
+    public World World => world;
 
     public bool CanCreate (int id, Vector2 position)
     {
@@ -36,13 +36,8 @@ public class GrassFactory (ContentManager content, GameWorld world) : IGameEntit
             return false;
         }
 
-        GrassQueryRow? row = GameData.Query<GrassQueryTable, GrassQueryRow> (id);
-
-        if (row != null)
-        {
-            grass = new Grass (row);
-            grass.LoadContent (Content);
-        }
+        grass = Create (position);
+        grass.FromDefinition (id);
 
         return grass != null;
     }
@@ -56,6 +51,19 @@ public class GrassFactory (ContentManager content, GameWorld world) : IGameEntit
             return false;
         }
 
+        grass = Create (position);
+
         return grass != null;
+    }
+
+    private Grass Create (Vector2 position)
+    {
+        Entity entity = new ();
+        entity.Transform.Position = position;
+
+        Grass grass = entity.AddComponent<Grass> ();
+        grass.SetContent (Content);
+
+        return grass;
     }
 }
